@@ -15,7 +15,9 @@ Maester pack for [Entra ID Checkup](https://github.com/chadmcox/Entra-ID-Check-U
 
 ## What to build
 
-[Checks to build](docs/checks.md): 111 checks by area, with severity, action, Graph permission, baselines and a Microsoft Learn link.
+[`catalog.csv`](catalog.csv): 111 checks with severity, area, title, why it matters, action, Microsoft Learn link, baselines, Graph permissions and how to build each one.
+
+[`xtap-activity.kql`](xtap-activity.kql): cross-tenant sign-in volume by partner. Run it before you restrict a default.
 
 Framework mappings are a recommendation, not a compliance attestation. Cite CIS control numbers only; don't copy benchmark text.
 
