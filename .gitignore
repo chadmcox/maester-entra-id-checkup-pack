@@ -1,0 +1,4 @@
+# Maester results name people and weaknesses. Never commit them.
+test-results/
+*-results/
+*.lock.json
