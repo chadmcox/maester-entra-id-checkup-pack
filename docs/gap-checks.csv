@@ -1,0 +1,34 @@
+﻿Area,ProposedCheck,Severity,Source,Reference
+Authentication,"SMS and voice users are migrated before Microsoft-provided delivery retires (Feb 1, 2027; Jul 1, 2027 for Global Administrators and external users)",Critical,Microsoft Learn,
+Authentication,"SMS, voice and email one-time passcode methods are disabled",High,"SCuBA, CIS","MS.AAD.3.5; CIS 5.2.3.5, 5.2.3.7"
+Authentication,Phishing-resistant MFA is enforced for all users,High,SCuBA,MS.AAD.3.1
+Authentication,Authenticator shows application and location context,Medium,"SCuBA, CIS",MS.AAD.3.3; CIS 5.2.3.1
+Authentication,Managed device is required to register security information,High,"SCuBA, CIS",MS.AAD.3.8; CIS 5.2.2.10
+Authentication,Smart lockout threshold and duration meet the chosen profile,Medium,"CIS, DISA","CIS 5.2.3.8, 5.2.3.9; V-270208"
+Authentication,System-preferred MFA is enabled,Medium,CIS,CIS 5.2.3.6
+Risk,Administrators are notified of high-risk users,Medium,SCuBA,MS.AAD.2.2
+Monitoring,"Sign-in, audit and risk logs are exported to a SIEM with retention",Critical,"SCuBA, DISA",MS.AAD.4.1; V-270227
+Monitoring,Every emergency access sign-in raises an alert,High,Microsoft Learn,
+Operations,Emergency access has two cloud-only accounts and a drill at least every 90 days,Critical,Microsoft Learn,
+Operations,"Conditional Access changes use report-only, What If and change records",Medium,Recommendation,
+Operations,Policy configuration is exported and checked for drift,Medium,Recommendation,
+Operations,Report-only and Microsoft-managed policies have a decision date,Medium,Maester,MT.1224
+Operations,"Joiner, mover and leaver processes are automated and tested",Medium,Recommendation,
+Applications,App management policy blocks secrets and limits credential lifetime,High,"SCuBA, CIS","MS.AAD.5.5, 5.6, 5.7; CIS 5.1.5.3-5.1.5.6; MT.1002"
+Applications,No application has a permission path to Global Administrator,Critical,Maester,MT.1050; MT.1051
+Applications,Federated credential subjects are specific and immutable,High,Maester,MT.1226
+Privileged access,Fine-grained roles are used instead of Global Administrator,High,SCuBA,MS.AAD.7.2
+Privileged access,Global Administrator activation raises an alert and needs approval,High,SCuBA,"MS.AAD.7.6, 7.8"
+Privileged access,Privileged work uses hardened admin workstations,High,Recommendation,
+Tokens,Token protection is enforced where supported,High,CIS,CIS 5.2.2.16
+Tokens,Authentication transfer is blocked,Medium,CIS,CIS 5.2.2.17
+Tokens,Continuous access evaluation and strict location enforcement are reviewed,Medium,Recommendation,
+Network,Compliant network (Global Secure Access) is evaluated for sensitive apps,Low,Recommendation,
+Devices,Device join is restricted and per-user device quota is limited,Medium,CIS,"CIS 5.1.4.1, 5.1.4.2"
+Devices,Local administrator on joined devices is limited and LAPS is enabled,High,CIS,CIS 5.1.4.3-5.1.4.5
+Devices,Users cannot recover BitLocker keys without a documented need,Low,CIS,CIS 5.1.4.6
+Users,Non-administrators cannot create tenants,Medium,CIS,CIS 5.1.2.3
+Users,Microsoft 365 group creation is restricted,Low,CIS,CIS 5.1.3.4
+External,Cross-tenant access defaults and partner trust settings are reviewed,High,Recommendation,See xtap-checks.csv
+Hybrid,Seamless single sign-on is disabled when not needed,Medium,Maester,MT.1084
+AI and agents,"Agent identities have owners, sponsors and no privileged roles",High,Maester,MT.1204; MT.1205; MT.1209 (also your AI governance pack). See agent-identity-checks.csv

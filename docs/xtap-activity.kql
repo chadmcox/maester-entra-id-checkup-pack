@@ -1,0 +1,12 @@
+// Cross-tenant sign-in volume by partner tenant, direction and app. No user names returned.
+// Run in the Log Analytics workspace that receives both Entra sign-in tables.
+let MyTenant = "<your tenant ID>";
+union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+| where TimeGenerated > ago(30d)                 // filter on time first
+| where tostring(ResultType) == "0"              // successful sign-ins only
+| where isnotempty(HomeTenantId) and isnotempty(ResourceTenantId) and HomeTenantId != ResourceTenantId
+| extend Direction = iff(ResourceTenantId =~ MyTenant, "Inbound", iff(HomeTenantId =~ MyTenant, "Outbound", "Other"))
+| extend PartnerTenant = iff(Direction == "Inbound", HomeTenantId, ResourceTenantId)
+| summarize SignIns = count(), Users = dcount(UserId), LastSeen = max(TimeGenerated)
+    by Direction, PartnerTenant, CrossTenantAccessType, AppDisplayName
+| order by Direction asc, Users desc
