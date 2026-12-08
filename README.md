@@ -13,16 +13,9 @@ Maester pack for [Entra ID Checkup](https://github.com/chadmcox/Entra-ID-Check-U
 | Standalone PowerShell module | [Entra-ID-Check-Up](https://github.com/chadmcox/Entra-ID-Check-Up) |
 | Copilot skills | [Copilot](https://github.com/chadmcox/Copilot) |
 
-## Planning files
+## What to build
 
-| File | Contents |
-| --- | --- |
-| `docs/finding-catalog.csv` | 214 source findings with new titles, recommendations, severity, framework mappings and Maester overlap |
-| `docs/not-covered-by-maester.csv` | 147 checks Maester 3.0 doesn't cover or covers in part, and where each should go |
-| `docs/xtap-checks.csv` | 35 cross-tenant access, synchronization and tenant restriction check designs |
-| `docs/agent-identity-checks.csv` | 34 agent identity and blueprint check designs. Many are now in the AI governance pack |
-| `docs/gap-checks.csv` | Proposed checks from published baselines. Maester overlap not yet reviewed |
-| `docs/xtap-activity.kql` | Cross-tenant sign-in volume by partner tenant. Run before restricting a default |
+[Checks to build](docs/checks.md): 111 checks by area, with severity, action, Graph permission, baselines and a Microsoft Learn link.
 
 Framework mappings are a recommendation, not a compliance attestation. Cite CIS control numbers only; don't copy benchmark text.
 
