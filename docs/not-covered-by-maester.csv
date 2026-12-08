@@ -1,148 +1,148 @@
-﻿CheckSet,Id,Title,Severity,Coverage,ClosestMaesterTest,Note,Destination
-Agent identity,AGT-17,"Effective agent permissions, direct plus inherited, have no high-risk Graph access",Critical,Partly covered,MT.1223,Both read direct and inherited grants.,removed: covered by MT.1223 and MP.AIGOV.1022
-Cross-tenant access,XTAP-19,Inbound user synchronization is allowed only from intended source tenants,Critical,Not covered,,,1 Candidate to contribute upstream
-Cross-tenant access,XTAP-21,Synchronized and external members hold no privileged access,Critical,Not covered,,,1 Candidate to contribute upstream
-Cross-tenant access,XTAP-15,"Trusted or not, external users are required to do MFA by Conditional Access",Critical,Partly covered,ZTA.21851 Guest access is protected by strong authentication methods,,1 Candidate to contribute upstream
-Agent identity,AGT-08,Blueprint owners are protected as privileged accounts,High,Not covered,,,5 AI governance pack: new test
-Agent identity,AGT-09,Agent ID administration roles are eligible and time-bound,High,Not covered,,MP.AIGOV.1034 already fails permanent Agent ID Administrator assignments.,removed: covered by MP.AIGOV.1034
-Agent identity,AGT-10,Blueprints do not use client secrets,High,Not covered,,Your AI governance pack: AIGOV 1035,0 Removed: covered by MP.AIGOV.1035
-Agent identity,AGT-21,Agent identities have least-privilege Azure role assignments,High,Not covered,,,5 AI governance pack: new test
-Agent identity,AGT-28,Disabled or retired agents keep no access,High,Partly covered,ZTA.61014 Agent identities and blueprint principals have assigned technical owners and no disabled agents remain in the directory,Your AI governance pack: Partial: AIGOV 1071,5 AI governance pack: extend MP.AIGOV.1071
-Cross-tenant access,XTAP-04,Default B2B direct connect inbound is blocked,High,Not covered,,,1 Candidate to contribute upstream
-Cross-tenant access,XTAP-05,Default B2B direct connect outbound is blocked,High,Not covered,,,1 Candidate to contribute upstream
-Cross-tenant access,XTAP-06,Default inbound trust of external MFA and device claims is off,High,Not covered,,,1 Candidate to contribute upstream
-Cross-tenant access,XTAP-07,Default automatic invitation redemption is off,High,Not covered,,,1 Candidate to contribute upstream
-Cross-tenant access,XTAP-22,"Outbound synchronization jobs are inventoried, scoped and healthy",High,Not covered,,,1 Candidate to contribute upstream
-Cross-tenant access,XTAP-33,Cross-tenant access changes require a protected action policy,High,Not covered,,,1 Candidate to contribute upstream
-Agent identity,AGT-02,"Agents use agent identity blueprints, not plain app registrations",Medium,Not covered,,Your AI governance pack: Partial: AIGOV 1005 (classic Copilot Studio only),5 AI governance pack: extend MP.AIGOV.1005
-Agent identity,AGT-06,Accountability does not depend on one person,Medium,Not covered,,MP.AIGOV.1004 flags one sponsor and no owners.,0 Removed: covered by MP.AIGOV.1004
-Cross-tenant access,XTAP-16,Direct connect partners can satisfy MFA requirements,Medium,Not covered,,,1 Candidate to contribute upstream
-Cross-tenant access,XTAP-27,Restrictive settings still allow required Microsoft services,Medium,Not covered,,,1 Candidate to contribute upstream
-Cross-tenant access,XTAP-35,Administration of cross-tenant access uses least privilege,Medium,Not covered,,,1 Candidate to contribute upstream
-Agent identity,AGT-26,"Blueprints and agents have clear names, descriptions and a service record",Low,Partly covered,ZTA.61008 Agent identity lifecycle tagging (customSecurityAttributes present),Your AI governance pack: Partial: AIGOV 1023,5 AI governance pack: extend MP.AIGOV.1023
-Cross-tenant access,XTAP-09,Unused partner entries are removed,Low,Not covered,,,1 Candidate to contribute upstream
-Added gap checks,1,"SMS and voice users are migrated before Microsoft-provided delivery retires (Feb 1, 2027; Jul 1, 2027 for Global Administrators and external users)",Critical,Partly covered,ZTA.21804 SMS and Voice Call authentication methods are disabled,,2 Your pack: automate (confirm source rights first)
-Original findings,120,No policy blocks all users from all resources,Critical,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,82,Emergency access accounts use phishing-resistant MFA,Critical,Partly covered,ZTA.21835 Emergency account exists,,2 Your pack: automate (confirm source rights first)
-Original findings,98,Entra Connect Sync is on a supported hardened version,Critical,Partly covered,ZTA.24570 Entra Connect Sync is configured with Service Principal Credentials,,2 Your pack: automate (confirm source rights first)
-Original findings,48,Administrator accounts have no personal app consents,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,65,Role activation requires MFA or authentication context,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,71,Devices run supported operating systems,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,84,Password hash sync ran in the last 24 hours,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,96,Directory sync ran in the last 24 hours,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,100,Domain Services administrators are limited,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,101,Global Administrators are not Domain Services administrators,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,134,Guests are blocked from admin portals,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,147,Unused sync accounts are removed,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,174,Trusted network exclusions are limited,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,197,Exclusion groups have recurring access reviews,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,209,Copilot apps require MFA and compliant devices,High,Not covered,,,5 AI governance pack: new test
-Original findings,212,Group membership management rights are limited,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,213,Exclusion groups stay small,High,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,135,Admin portals require phishing-resistant MFA,High,Partly covered,ZTA.21783 Privileged Microsoft Entra built-in roles are targeted with Conditional Access policies to enforce phishing-resistant methods,,2 Your pack: automate (confirm source rights first)
-Original findings,170,Synced users without MFA are protected,High,Partly covered,ZTA.21800 All user sign-in activity uses strong authentication methods; ZTA.21801 Users have strong authentication methods configured,,2 Your pack: automate (confirm source rights first)
-Original findings,171,Risky sign-ins by privileged accounts are blocked,High,Partly covered,ZTA.21799 Restrict high risk sign-ins,,2 Your pack: automate (confirm source rights first)
-Original findings,182,Risky sign-ins are blocked from admin portals,High,Partly covered,ZTA.21799 Restrict high risk sign-ins,,2 Your pack: automate (confirm source rights first)
-Original findings,183,Risky sign-ins cannot register security information,High,Partly covered,ZTA.21806 Secure the MFA registration (My Security Info) page; ZTA.21799 Restrict high risk sign-ins,,2 Your pack: automate (confirm source rights first)
-Original findings,20,Legacy service principals are migrated or removed,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,25,Stale synchronized users are disabled at the source,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,26,Stale cloud-only users are disabled,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,37,Personal Microsoft accounts that mimic work accounts are removed,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,62,Eligible assignments per role are limited,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,68,Role activation duration is limited,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,108,Privileged accounts have no everyday application assignments,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,129,Disabled hybrid devices are not still signing in,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,161,Residual Azure AD Graph permissions are removed,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,165,Key credentials exposed by CVE-2021-42306 are remediated,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,184,Privileged users have Identity Protection and PIM licensing,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,196,Sync accounts cannot receive Temporary Access Pass,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,206,Cloud password validation is off in federated tenants,Medium,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,18,Applications have accountable owners,Medium,Partly covered,ZTA.21867 All enterprise applications have owners; ZTA.24518 Enterprise applications have owners,,2 Your pack: automate (confirm source rights first)
-Original findings,72,Unused applications are disabled,Medium,Partly covered,ZTA.21770 Inactive applications don’t have highly privileged Microsoft Graph API permissions; ZTA.21771 Inactive applications don’t have highly privileged built-in roles,,2 Your pack: automate (confirm source rights first)
-Added gap checks,25,Compliant network (Global Secure Access) is evaluated for sensitive apps,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,28,Empty cloud security groups are removed,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,29,Empty synchronized groups are removed at the source,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,30,Microsoft 365 groups have an expiration policy,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,31,Cloud groups have owners,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,38,Stale device objects are removed,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,57,Enabled users have a usage location,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,70,Password change time is synchronized,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,74,Claims mapping policies are in use,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,75,Home realm discovery policies are in use,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,85,Group-based licensing has no errors,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,91,Users are registered for password reset,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,99,Windows Hello PIN reset is enabled,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,117,Conditional Access exclusions use groups,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,122,App policies align with app assignment groups,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,126,Hybrid Exchange sign-ins have no service principal name errors,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,143,Security group names are unique,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,173,Personal alternate email addresses are removed,Low,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,110,Named locations contain only public IP ranges,Low,Partly covered,ZTA.21865 Named locations are configured,,2 Your pack: automate (confirm source rights first)
-Original findings,39,Licenses are assigned through groups,Info,Not covered,,,2 Your pack: automate (confirm source rights first)
-Original findings,109,SaaS applications use gallery integrations,Info,Not covered,,,2 Your pack: automate (confirm source rights first)
-Agent identity,AGT-12,Blueprint federated credential trust is narrow and approved,Critical,Not covered,,,5 AI governance pack: new test
-Agent identity,AGT-16,Grants on blueprint principals are reviewed as grants to all child agents,Critical,Not covered,,,5 AI governance pack: new test
-Cross-tenant access,XTAP-20,Inbound group and role-enabled group synchronization are off unless approved,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,43,High-risk delegated permissions are justified,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,142,Application file and site permissions are reviewed,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,144,Sync accounts access only expected resources,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,153,Domain authentication changes are verified,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,154,Federation setting changes are verified,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Agent identity,AGT-15,Enumerated inheritable permissions contain no unapproved high-impact scopes,High,Not covered,,,5 AI governance pack: new test
-Agent identity,AGT-18,Agents hold no user-consented delegated permissions outside approval,High,Not covered,,Your AI governance pack: AIGOV 1019,0 Removed: covered by MP.AIGOV.1019
-Agent identity,AGT-20,Agent identities are not in groups that grant sensitive access without approval,High,Partly covered,MT.1210 (agent users only),,5 AI governance pack: new test
-Agent identity,AGT-23,Foreign blueprint principals are on an approved list,High,Partly covered,MT.1207,Approved-list test only. Publisher verification is MP.AIGOV.1041 and MT.1207.,5 AI governance pack: extend MP.AIGOV.1041
-Cross-tenant access,XTAP-11,Partner B2B settings do not grant all users all apps without approval,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-12,Direct connect is enabled only for approved partners and groups,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-13,Partner MFA trust is granted only to vetted partners,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-14,Partner device trust is granted only to vetted partners,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-18,Partner automatic redemption is limited to tenants you control,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-24,Multitenant organization membership matches owned tenants,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-26,Cross-cloud collaboration is enabled only where required,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-23,Service provider partner entries match approved providers,High,Partly covered,ZTA.21859 GDAP admin least privilege,,2 Your pack: review item (needs approved list or human decision)
-Original findings,40,Tenant-wide delegated consents are reviewed,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,86,Recent tenant-wide consents are verified,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,137,Delegated mailbox permissions are reviewed,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,138,Delegated file and site permissions are reviewed,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,163,Applications in Directory Writers are justified,High,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,146,Sync account source addresses are expected,High,Partly covered,ZTA.21834 Directory sync account is locked down to specific named location,,2 Your pack: review item (needs approved list or human decision)
-Added gap checks,24,Continuous access evaluation and strict location enforcement are reviewed,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Agent identity,AGT-13,Number of agent identities sharing one blueprint credential is justified,Medium,Not covered,,,5 AI governance pack: new test
-Agent identity,AGT-22,Agent user accounts exist only where a user object is required,Medium,Not covered,,,5 AI governance pack: new test
-Agent identity,AGT-29,Agent access is time-bound and reviewed,Medium,Partly covered,"ZTA.61013 Identity governance for agents — sponsors assigned, entitlement-management channel exists, and lifecycle automation in place",Expiry and access package coverage for agents only. Access reviews of AI admin roles and agent groups are MP.AIGOV.1070.,5 AI governance pack: extend MP.AIGOV.1070
-Cross-tenant access,XTAP-01,Cross-tenant access defaults are deliberately set and recorded,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-08,"Every partner entry has an owner, purpose and review date",Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-10,High-volume external tenants have an explicit partner decision,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-25,Multitenant organization partner templates are reviewed,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-31,Consumer Microsoft accounts are controlled by tenant restrictions,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-02,Default B2B collaboration inbound matches risk appetite,Medium,Partly covered,ZTA.21822 Guest access is limited to approved tenants,,2 Your pack: review item (needs approved list or human decision)
-Original findings,61,Privileged role activation has at least two approvers,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,87,Recent user consents are reviewed,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,115,External identity providers are approved,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,125,Accidental deletion threshold is deliberate,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,162,Users in Directory Readers or Writers are justified,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,32,Applications assigned to all users are intentional,Medium,Partly covered,ZTA.21869 Enterprise applications must require explicit assignment or scoped provisioning,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-17,MFA registration policy accounts for trusted external users,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Cross-tenant access,XTAP-28,Invitation redemption identity provider order is intentional,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,90,Users that stopped synchronizing are reviewed,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,97,All custom domains are verified,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,127,Guests using personal email are reviewed,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,130,Conditional Access policy count is manageable,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision)
-Original findings,112,Trusted locations are justified,Low,Partly covered,ZTA.21865 Named locations are configured,,2 Your pack: review item (needs approved list or human decision)
-Original findings,205,Exclusion group protection method is deliberate,Info,Partly covered,ZTA.21832 All groups in Conditional Access policies belong to a restricted management administrative unit,,2 Your pack: review item (needs approved list or human decision)
-Added gap checks,11,Emergency access has two cloud-only accounts and a drill at least every 90 days,Critical,Partly covered,ZTA.21835 Emergency account exists,,3 Operational workshop checklist
-Cross-tenant access,XTAP-30,Tenant restrictions v2 is enforced on managed networks or devices,High,Partly covered,ZTA.25377 Universal tenant restrictions block unauthorized external tenant access,,3 Operational workshop checklist
-Added gap checks,10,Every emergency access sign-in raises an alert,High,Partly covered,ZTA.21835 Emergency account exists,,3 Operational workshop checklist
-Agent identity,AGT-32,"Agent sign-in, audit and risk logs are exported and retained",High,Not covered,,Your AI governance pack: Partial: AIGOV 1054 (risk logs),3 Operational workshop checklist
-Agent identity,AGT-33,"Changes to blueprint credentials, owners and permissions raise alerts",High,Not covered,,,3 Operational workshop checklist
-Cross-tenant access,XTAP-34,Changes to cross-tenant access raise alerts and are reconciled,High,Not covered,,,3 Operational workshop checklist
-Original findings,83,Emergency access accounts are tested and monitored,High,Partly covered,ZTA.21835 Emergency account exists,,3 Operational workshop checklist
-Cross-tenant access,XTAP-32,Tenant restrictions v1 headers are retired,Medium,Not covered,,,3 Operational workshop checklist
-Added gap checks,12,"Conditional Access changes use report-only, What If and change records",Medium,Not covered,,,3 Operational workshop checklist
-Added gap checks,13,Policy configuration is exported and checked for drift,Medium,Not covered,,,3 Operational workshop checklist
-Added gap checks,15,"Joiner, mover and leaver processes are automated and tested",Medium,Not covered,,,3 Operational workshop checklist
-Original findings,102,Hybrid health monitoring is in place,Medium,Not covered,,,3 Operational workshop checklist
-Original findings,149,Repeated account lockouts are investigated,Medium,Not covered,,,3 Operational workshop checklist
-Original findings,49,Applications with high sign-in failure rates are investigated,Low,Not covered,,,3 Operational workshop checklist
-Original findings,192,Identity Secure Score gaps are tracked,Info,Partly covered,MT.1264 Microsoft Secure Score improvement actions,,3 Operational workshop checklist
-Original findings,103,License readiness: Conditional Access,Info,Not covered,,,4 Pre-engagement checklist
+﻿CheckSet,Id,Title,Severity,Coverage,ClosestMaesterTest,Note,Destination,LearnReference
+Agent identity,AGT-17,Remove high-risk Graph access from agents,Critical,Partly covered,MT.1223,Both read direct and inherited grants.,removed: covered by MT.1223 and MP.AIGOV.1022,https://learn.microsoft.com/entra/id-governance/agent-id-governance-overview
+Cross-tenant access,XTAP-19,Allow inbound user sync only from intended tenants,Critical,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
+Cross-tenant access,XTAP-21,Keep synced external members out of admin roles,Critical,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
+Cross-tenant access,XTAP-15,Require MFA for external users,Critical,Partly covered,ZTA.21851 Guest access is protected by strong authentication methods,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/identity/conditional-access/policy-guests-mfa-strength
+Agent identity,AGT-08,Protect blueprint owners like admins,High,Not covered,,,5 AI governance pack: new test,https://learn.microsoft.com/entra/agent-id/agent-owners-sponsors-managers
+Agent identity,AGT-09,Make Agent ID admin roles just-in-time,High,Not covered,,MP.AIGOV.1034 already fails permanent Agent ID Administrator assignments.,removed: covered by MP.AIGOV.1034,https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-configure
+Agent identity,AGT-10,Stop using client secrets on blueprints,High,Not covered,,Your AI governance pack: AIGOV 1035,0 Removed: covered by MP.AIGOV.1035,https://learn.microsoft.com/entra/agent-id/agent-blueprint
+Agent identity,AGT-21,Limit agent access to Azure resources,High,Not covered,,,5 AI governance pack: new test,https://learn.microsoft.com/entra/id-governance/agent-id-governance-overview
+Agent identity,AGT-28,Remove access from disabled agents,High,Partly covered,ZTA.61014 Agent identities and blueprint principals have assigned technical owners and no disabled agents remain in the directory,Your AI governance pack: Partial: AIGOV 1071,5 AI governance pack: extend MP.AIGOV.1071,https://learn.microsoft.com/entra/id-governance/agent-id-governance-overview
+Cross-tenant access,XTAP-04,Block inbound direct connect by default,High,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect
+Cross-tenant access,XTAP-05,Block outbound direct connect by default,High,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect
+Cross-tenant access,XTAP-06,Don't trust outside MFA or devices by default,High,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
+Cross-tenant access,XTAP-07,Keep automatic redemption off by default,High,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
+Cross-tenant access,XTAP-22,Inventory outbound sync jobs,High,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
+Cross-tenant access,XTAP-33,Protect cross-tenant changes with protected actions,High,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/identity/role-based-access-control/protected-actions-overview
+Agent identity,AGT-02,"Build agents on Agent ID, not plain app registrations",Medium,Not covered,,Your AI governance pack: Partial: AIGOV 1005 (classic Copilot Studio only),5 AI governance pack: extend MP.AIGOV.1005,https://learn.microsoft.com/entra/agent-id/what-are-agent-identities
+Agent identity,AGT-06,Don't rely on one person per blueprint,Medium,Not covered,,MP.AIGOV.1004 flags one sponsor and no owners.,0 Removed: covered by MP.AIGOV.1004,https://learn.microsoft.com/entra/agent-id/agent-owners-sponsors-managers
+Cross-tenant access,XTAP-16,Make sure direct connect partners can meet MFA,Medium,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect
+Cross-tenant access,XTAP-27,Keep required Microsoft services working,Medium,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview
+Cross-tenant access,XTAP-35,Limit who manages cross-tenant access,Medium,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices
+Agent identity,AGT-26,Describe every blueprint and link its service record,Low,Partly covered,ZTA.61008 Agent identity lifecycle tagging (customSecurityAttributes present),Your AI governance pack: Partial: AIGOV 1023,5 AI governance pack: extend MP.AIGOV.1023,https://learn.microsoft.com/entra/agent-id/agent-blueprint
+Cross-tenant access,XTAP-09,Remove unused partner entries,Low,Not covered,,,1 Candidate to contribute upstream,https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview
+Added gap checks,1,Require phishing-resistant MFA for admins,Critical,Partly covered,ZTA.21804 SMS and Voice Call authentication methods are disabled,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/policy-admin-phish-resistant-mfa
+Original findings,120,Remove any policy that blocks everyone,Critical,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/plan-conditional-access
+Original findings,82,Secure emergency accounts with passkeys or certificates,Critical,Partly covered,ZTA.21835 Emergency account exists,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access
+Original findings,98,"Upgrade Entra Connect Sync before April 7, 2027",Critical,Partly covered,ZTA.24570 Entra Connect Sync is configured with Service Principal Credentials,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate
+Original findings,48,Remove app consents from admin accounts,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions
+Original findings,65,Require MFA to activate admin roles,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings
+Original findings,71,Retire unsupported operating systems,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/windows/release-health/supported-versions-windows-client
+Original findings,84,Confirm password hashes synced today,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization
+Original findings,96,Keep directory sync healthy,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-health-sync
+Original findings,100,Limit Domain Services administrators,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/domain-services/tutorial-create-instance-advanced
+Original findings,101,Separate Domain Services and Global Administrators,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/role-based-access-control/security-planning
+Original findings,134,Block guests from admin portals,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps
+Original findings,147,Remove sync accounts from retired servers,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-accounts-permissions
+Original findings,174,Limit location exclusions from MFA,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/concept-assignment-network
+Original findings,197,Review members of exclusion groups regularly,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/id-governance/access-reviews-overview
+Original findings,209,Protect Copilot with MFA and device compliance,High,Not covered,,,5 AI governance pack: new test,https://learn.microsoft.com/copilot/plan/security-microsoft-copilot
+Original findings,212,Limit apps that can change group membership,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/architecture/security-operations-applications
+Original findings,213,Keep exclusion groups small,High,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-users-groups
+Original findings,135,Require phishing-resistant MFA for admin portals,High,Partly covered,ZTA.21783 Privileged Microsoft Entra built-in roles are targeted with Conditional Access policies to enforce phishing-resistant methods,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/policy-admin-phish-resistant-mfa
+Original findings,170,Protect synced users with no MFA and old passwords,High,Partly covered,ZTA.21800 All user sign-in activity uses strong authentication methods; ZTA.21801 Users have strong authentication methods configured,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-registration-campaign
+Original findings,171,Block risky sign-ins by admins,High,Partly covered,ZTA.21799 Restrict high risk sign-ins,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/policy-risk-based-sign-in
+Original findings,182,Block risky sign-ins to admin portals,High,Partly covered,ZTA.21799 Restrict high risk sign-ins,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/policy-risk-based-sign-in
+Original findings,183,Stop risky sign-ins registering MFA methods,High,Partly covered,ZTA.21806 Secure the MFA registration (My Security Info) page; ZTA.21799 Restrict high risk sign-ins,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-security-info-registration
+Original findings,20,Retire legacy service principals,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity-platform/security-best-practices-for-app-registration
+Original findings,25,Disable synced users who no longer sign in,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/monitoring-health/howto-manage-inactive-user-accounts
+Original findings,26,Disable cloud users who no longer sign in,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/monitoring-health/howto-manage-inactive-user-accounts
+Original findings,37,Replace personal accounts that use your domain,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/external-id/add-users-administrator
+Original findings,62,Limit how many people are eligible for each role,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices
+Original findings,68,Keep role activations short,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings
+Original findings,108,Keep everyday apps off admin accounts,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/role-based-access-control/security-planning
+Original findings,129,Investigate disabled devices that still sign in,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/devices/manage-stale-devices
+Original findings,161,Move apps off Azure AD Graph,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/graph/migrate-azure-ad-graph-overview
+Original findings,165,Check for keys exposed by CVE-2021-42306,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity-platform/security-best-practices-for-app-registration
+Original findings,184,License admins for ID Protection and PIM,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/fundamentals/licensing
+Original findings,196,Exclude sync accounts from Temporary Access Pass,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/authentication/howto-authentication-temporary-access-pass
+Original findings,206,Turn off cloud password validation in federated tenants,Medium,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/enterprise-apps/home-realm-discovery-policy
+Original findings,18,Give every app registration an owner,Medium,Partly covered,ZTA.21867 All enterprise applications have owners; ZTA.24518 Enterprise applications have owners,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/enterprise-apps/overview-assign-app-owners
+Original findings,72,Disable apps nobody uses,Medium,Partly covered,ZTA.21770 Inactive applications don’t have highly privileged Microsoft Graph API permissions; ZTA.21771 Inactive applications don’t have highly privileged built-in roles,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/monitoring-health/recommendation-remove-unused-apps
+Added gap checks,25,Disable synced users who no longer sign in,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/monitoring-health/howto-manage-inactive-user-accounts
+Original findings,28,Delete empty cloud security groups,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/users/groups-self-service-management
+Original findings,29,Delete empty synced groups in Active Directory,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/users/groups-self-service-management
+Original findings,30,Expire unused Microsoft 365 groups,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/users/groups-lifecycle
+Original findings,31,Give every cloud group an owner,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/users/groups-self-service-management
+Original findings,38,Remove devices not seen in 180 days,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/devices/manage-stale-devices
+Original findings,57,Set a usage location for every user,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+Original findings,70,Check synced users with no password change date,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization
+Original findings,74,Review claims mapping policies,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity-platform/reference-claims-customization
+Original findings,75,Review home realm discovery policies,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/enterprise-apps/home-realm-discovery-policy
+Original findings,85,Fix group licensing errors,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses
+Original findings,91,Get users registered for password reset,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/authentication/concept-sspr-howitworks
+Original findings,99,Enable Windows Hello PIN reset,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/pin-reset
+Original findings,117,Exclude with groups instead of individual users,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-users-groups
+Original findings,122,Match app policies to app assignments,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps
+Original findings,126,"Investigate ""resource not found"" sign-in errors",Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity-platform/reference-error-codes
+Original findings,143,Give security groups unique names,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/users/groups-self-service-management
+Original findings,173,Remove personal alternate email addresses,Low,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/authentication/concept-sspr-howitworks
+Original findings,110,Use public IP ranges in named locations,Low,Partly covered,ZTA.21865 Named locations are configured,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/conditional-access/concept-assignment-network
+Original findings,39,Assign licenses through groups,Info,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/fundamentals/licensing
+Original findings,109,Use gallery apps for single sign-on where possible,Info,Not covered,,,2 Your pack: automate (confirm source rights first),https://learn.microsoft.com/entra/identity/enterprise-apps/add-application-portal
+Agent identity,AGT-12,Review who blueprints trust through federation,Critical,Not covered,,,5 AI governance pack: new test,https://learn.microsoft.com/entra/workload-id/workload-identity-federation-considerations
+Agent identity,AGT-16,Review permissions granted to blueprint principals,Critical,Not covered,,,5 AI governance pack: new test,https://learn.microsoft.com/entra/agent-id/agent-blueprint
+Cross-tenant access,XTAP-20,Control inbound group sync,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
+Original findings,43,Reduce high-impact delegated permissions,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions
+Original findings,142,Limit apps with access to every file and site,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/graph/permissions-selected-overview
+Original findings,144,Check what sync accounts are accessing,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-accounts-permissions
+Original findings,153,Verify domain authentication changes,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/architecture/security-operations-infrastructure
+Original findings,154,Verify federation setting changes,Critical,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/architecture/security-operations-infrastructure
+Agent identity,AGT-15,Review permissions agents inherit,High,Not covered,,,5 AI governance pack: new test,https://learn.microsoft.com/entra/agent-id/agent-blueprint
+Agent identity,AGT-18,Review permissions users granted to agents,High,Not covered,,Your AI governance pack: AIGOV 1019,0 Removed: covered by MP.AIGOV.1019,https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow
+Agent identity,AGT-20,Review agent group memberships,High,Partly covered,MT.1210 (agent users only),,5 AI governance pack: new test,https://learn.microsoft.com/entra/id-governance/agent-id-governance-overview
+Agent identity,AGT-23,Approve outside blueprints in your tenant,High,Partly covered,MT.1207,Approved-list test only. Publisher verification is MP.AIGOV.1041 and MT.1207.,5 AI governance pack: extend MP.AIGOV.1041,https://learn.microsoft.com/entra/agent-id/agent-blueprint
+Cross-tenant access,XTAP-11,Don't give a partner all users and all apps by default,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
+Cross-tenant access,XTAP-12,Allow direct connect only for approved partners,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect
+Cross-tenant access,XTAP-13,Trust partner MFA only for vetted partners,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
+Cross-tenant access,XTAP-14,Trust partner devices only for vetted partners,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
+Cross-tenant access,XTAP-18,Limit automatic redemption to your own tenants,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
+Cross-tenant access,XTAP-24,Check multitenant organization members,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/multi-tenant-organizations/multi-tenant-organization-overview
+Cross-tenant access,XTAP-26,Enable cross-cloud collaboration only where needed,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-cloud-settings
+Cross-tenant access,XTAP-23,Approve every service provider entry,High,Partly covered,ZTA.21859 GDAP admin least privilege,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/partner-center/customers/gdap-introduction
+Original findings,40,Review apps with tenant-wide delegated consent,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions
+Original findings,86,Verify recent consent grants,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/security/zero-trust/security-operations-playbook-app-consent
+Original findings,137,Review apps that can read or send mail for users,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions
+Original findings,138,Review apps that can read files and sites for users,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/graph/permissions-selected-overview
+Original findings,163,Review apps in the Directory Writers role,High,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference
+Original findings,146,Check where sync accounts sign in from,High,Partly covered,ZTA.21834 Directory sync account is locked down to specific named location,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/architecture/security-operations-infrastructure
+Added gap checks,24,Sync only the objects you need,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-configure-filtering
+Agent identity,AGT-13,Split blueprints shared by many agents,Medium,Not covered,,,5 AI governance pack: new test,https://learn.microsoft.com/entra/agent-id/agent-blueprint
+Agent identity,AGT-22,Create agent user accounts only when needed,Medium,Not covered,,,5 AI governance pack: new test,https://learn.microsoft.com/entra/agent-id/what-are-agent-identities
+Agent identity,AGT-29,Make agent access expire and be reviewed,Medium,Partly covered,"ZTA.61013 Identity governance for agents — sponsors assigned, entitlement-management channel exists, and lifecycle automation in place",Expiry and access package coverage for agents only. Access reviews of AI admin roles and agent groups are MP.AIGOV.1070.,5 AI governance pack: extend MP.AIGOV.1070,https://learn.microsoft.com/entra/id-governance/agent-id-governance-overview
+Cross-tenant access,XTAP-01,Decide your cross-tenant default settings,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview
+Cross-tenant access,XTAP-08,Approve and document every partner entry,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview
+Cross-tenant access,XTAP-10,Make a decision for your busiest external tenants,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview
+Cross-tenant access,XTAP-25,Review multitenant organization templates,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/multi-tenant-organizations/multi-tenant-organization-templates
+Cross-tenant access,XTAP-31,Control personal Microsoft accounts,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2
+Cross-tenant access,XTAP-02,Check default inbound B2B collaboration,Medium,Partly covered,ZTA.21822 Guest access is limited to approved tenants,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
+Original findings,61,Use two or more approvers for role activation,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings
+Original findings,87,Review the last month of app consents,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/security/zero-trust/security-operations-playbook-app-consent
+Original findings,115,Approve every external identity provider,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/identity-providers
+Original findings,125,Set the accidental delete threshold deliberately,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes
+Original findings,162,Review users in Directory Readers or Writers,Medium,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference
+Original findings,32,Review dynamic groups that include everyone,Medium,Partly covered,ZTA.21869 Enterprise applications must require explicit assignment or scoped provisioning,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/users/groups-dynamic-membership
+Cross-tenant access,XTAP-17,Account for trusted external users in MFA registration,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/id-protection/howto-identity-protection-configure-mfa-policy
+Cross-tenant access,XTAP-28,Choose how guests redeem invitations,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/cross-tenant-access-overview
+Original findings,90,Review users that stopped syncing,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-configure-filtering
+Original findings,97,Verify or remove unverified domains,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/users/domains-manage
+Original findings,127,Review guests using personal email,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/external-id/add-users-administrator
+Original findings,130,Keep the Conditional Access policy set manageable,Low,Not covered,,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/conditional-access/plan-conditional-access
+Original findings,112,Justify each trusted location,Low,Partly covered,ZTA.21865 Named locations are configured,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/conditional-access/concept-assignment-network
+Original findings,205,Decide how exclusion groups are protected,Info,Partly covered,ZTA.21832 All groups in Conditional Access policies belong to a restricted management administrative unit,,2 Your pack: review item (needs approved list or human decision),https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management
+Added gap checks,11,Keep the number of Global Administrators low,Critical,Partly covered,ZTA.21835 Emergency account exists,,3 Operational workshop checklist,https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices
+Cross-tenant access,XTAP-30,Make sure tenant restrictions are enforced,High,Partly covered,ZTA.25377 Universal tenant restrictions block unauthorized external tenant access,,3 Operational workshop checklist,https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2
+Added gap checks,10,Keep guests out of admin roles,High,Partly covered,ZTA.21835 Emergency account exists,,3 Operational workshop checklist,https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices
+Agent identity,AGT-32,Keep agent logs,High,Not covered,,Your AI governance pack: Partial: AIGOV 1054 (risk logs),3 Operational workshop checklist,https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents
+Agent identity,AGT-33,Alert on changes to blueprints,High,Not covered,,,3 Operational workshop checklist,https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents
+Cross-tenant access,XTAP-34,Alert on cross-tenant access changes,High,Not covered,,,3 Operational workshop checklist,https://learn.microsoft.com/entra/architecture/security-operations-infrastructure
+Original findings,83,Test and monitor emergency accounts,High,Partly covered,ZTA.21835 Emergency account exists,,3 Operational workshop checklist,https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access
+Cross-tenant access,XTAP-32,Retire tenant restrictions v1,Medium,Not covered,,,3 Operational workshop checklist,https://learn.microsoft.com/entra/external-id/tenant-restrictions-v2
+Added gap checks,12,Have at least two Global Administrators,Medium,Not covered,,,3 Operational workshop checklist,https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access
+Added gap checks,13,Review applications that hold admin roles,Medium,Not covered,,,3 Operational workshop checklist,https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices
+Added gap checks,15,Give every admin a phishing-resistant method,Medium,Not covered,,,3 Operational workshop checklist,https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2
+Original findings,102,Monitor your hybrid identity servers,Medium,Not covered,,,3 Operational workshop checklist,https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-health-sync
+Original findings,149,Investigate repeated account lockouts,Medium,Not covered,,,3 Operational workshop checklist,https://learn.microsoft.com/security/zero-trust/security-operations-playbook-password-spray
+Original findings,49,Investigate apps that keep failing to sign in,Low,Not covered,,,3 Operational workshop checklist,https://learn.microsoft.com/entra/identity-platform/reference-error-codes
+Original findings,192,Track your Identity Secure Score,Info,Partly covered,MT.1264 Microsoft Secure Score improvement actions,,3 Operational workshop checklist,https://learn.microsoft.com/entra/identity/monitoring-health/concept-identity-secure-score
+Original findings,103,Check your licenses cover the features you use,Info,Not covered,,,4 Pre-engagement checklist,https://learn.microsoft.com/entra/fundamentals/licensing
