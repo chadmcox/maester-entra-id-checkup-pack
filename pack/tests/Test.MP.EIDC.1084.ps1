@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID b2d93d0a-8836-4fd3-9957-34ff6d2da6ed
+.GUID ab15ea85-71c5-463f-8fdf-2fe8770ce3fa
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,7 +54,7 @@ function Test-MPEIDC1084 {
 
     try {
         $Result = & {
-        if (-not (Test-EIDCHybrid)) { return Skip-EIDCCloud }; $t = (Get-EIDCData org).onPremisesLastPasswordSyncDateTime; Test-EIDCPass (-not (Test-EIDCOld $t 1)) "lastPasswordSync=$t"
+        if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; $t = (Get-EIDCData org).onPremisesLastPasswordSyncDateTime; Test-EIDCPass (-not (Test-EIDCOld $t 1)) "lastPasswordSync=$t"
         } | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

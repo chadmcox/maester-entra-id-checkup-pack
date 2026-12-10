@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 33daa302-4a01-452b-acc1-f68aa39df483
+.GUID 2e20daee-863d-4e47-9d7c-8212e07bff13
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -84,11 +84,11 @@ function Get-EIDCSource {
         assignments = 'roleManagement/directory/roleAssignments?$expand=principal'
         eligible    = 'roleManagement/directory/roleEligibilityScheduleInstances?$expand=principal'
         active      = 'roleManagement/directory/roleAssignmentScheduleInstances?$expand=principal'
-        pim         = 'policies/roleManagementPolicyAssignments?$filter=scopeId eq '/' and scopeType eq 'DirectoryRole'&$expand=policy($expand=rules)'
+        pim         = 'policies/roleManagementPolicyAssignments?$filter=scopeId eq ''/'' and scopeType eq ''DirectoryRole''&$expand=policy($expand=rules)'
         reviews     = 'identityGovernance/accessReviews/definitions'
-        riskyusers  = 'identityProtection/riskyUsers?$filter=riskState eq 'atRisk''
-        detections  = 'identityProtection/riskDetections?$filter=riskState eq 'atRisk''
-        riskysps    = 'identityProtection/riskyServicePrincipals?$filter=riskState eq 'atRisk''
+        riskyusers  = 'identityProtection/riskyUsers?$filter=riskState eq ''atRisk'''
+        detections  = 'identityProtection/riskDetections?$filter=riskState eq ''atRisk'''
+        riskysps    = 'identityProtection/riskyServicePrincipals?$filter=riskState eq ''atRisk'''
         recommend   = 'directory/recommendations'
         onpremsync  = 'directory/onPremisesSynchronization'
         xtap        = 'policies/crossTenantAccessPolicy'

@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID f5227ccd-c921-45d4-a5f2-9c9ac2d0e48c
+.GUID 862726cb-0541-4049-952e-a09b87ef8df6
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -55,7 +55,7 @@ function Test-MPEIDC1096 {
 
     try {
         $Result = & {
-        if (-not (Test-EIDCHybrid)) { return Skip-EIDCCloud }; $t = (Get-EIDCData org).onPremisesLastSyncDateTime; $errors = @(Get-EIDCGraphItem "users?`$filter=$([uri]::EscapeDataString('onPremisesProvisioningErrors/any(p:p/category eq ''PropertyConflict'')'))&`$count=true&`$select=id,userPrincipalName"); Test-EIDCPass (-not (Test-EIDCOld $t 1) -and -not $errors.Count) "lastSync=$t; provisioning conflicts=$($errors.Count)"
+        if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; $t = (Get-EIDCData org).onPremisesLastSyncDateTime; $errors = @(Get-EIDCGraphItem "users?`$filter=$([uri]::EscapeDataString('onPremisesProvisioningErrors/any(p:p/category eq ''PropertyConflict'')'))&`$count=true&`$select=id,userPrincipalName"); Test-EIDCPass (-not (Test-EIDCOld $t 1) -and -not $errors.Count) "lastSync=$t; provisioning conflicts=$($errors.Count)"
         } | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

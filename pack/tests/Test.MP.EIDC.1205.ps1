@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID b3bbcd2b-fcbf-4344-a376-28f6142e14b4
+.GUID 42c961f4-06fe-45d7-a30f-8dd6d5055ea3
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox

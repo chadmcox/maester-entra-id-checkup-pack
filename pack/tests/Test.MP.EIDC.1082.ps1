@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 75bd07f0-7934-4edc-b292-31534f922b06
+.GUID 1fc23575-0b94-427d-88c8-b3b57e323e42
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -58,7 +58,7 @@ function Test-MPEIDC1082 {
 
     try {
         $Result = & {
-        if (-not $EmergencyAccountId.Count) { return New-EIDCResult "Skipped" "Provide -EmergencyAccountId." }
+        if (-not $EmergencyAccountId.Count) { New-EIDCResult "Skipped" "Provide -EmergencyAccountId."; break }
             Test-EIDCNone (Get-EIDCRegistration $EmergencyAccountId | Where-Object { -not ($_.methodsRegistered -match "fido2|passKey|x509") })
         } | Select-Object -Last 1
     } catch {

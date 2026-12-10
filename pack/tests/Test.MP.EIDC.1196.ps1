@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 78079359-785f-477a-98fc-c760146f2836
+.GUID 3ca02f23-2179-4b05-8790-a2e14c89f54e
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,7 +54,7 @@ function Test-MPEIDC1196 {
 
     try {
         $Result = & {
-        if ((Get-EIDCMethod "TemporaryAccessPass").state -ne "enabled") { return New-EIDCResult "Pass" "Temporary Access Pass is disabled." }; if (-not (Test-EIDCHybrid)) { return Skip-EIDCCloud }; New-EIDCResult "Review" "Confirm these are excluded from Temporary Access Pass: $(Format-EIDCItem @(Get-EIDCSyncUser))"
+        if ((Get-EIDCMethod "TemporaryAccessPass").state -ne "enabled") { New-EIDCResult "Pass" "Temporary Access Pass is disabled."; break }; if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; New-EIDCResult "Review" "Confirm these are excluded from Temporary Access Pass: $(Format-EIDCItem @(Get-EIDCSyncUser))"
         } | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

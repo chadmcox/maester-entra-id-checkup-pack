@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID d81dc965-91eb-473d-82b3-b2532e17ac4a
+.GUID 12d80a3e-9e99-4a7d-a47b-78882f7d63b0
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,7 +54,7 @@ function Test-MPEIDC1146 {
 
     try {
         $Result = & {
-        if (-not (Test-EIDCHybrid)) { return Skip-EIDCCloud }; New-EIDCResult "Review" "Review sign-ins for: $(Format-EIDCItem @(Get-EIDCSyncUser))"
+        if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; New-EIDCResult "Review" "Review sign-ins for: $(Format-EIDCItem @(Get-EIDCSyncUser))"
         } | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 061f6545-a56f-467b-98ee-075feb21d3bc
+.GUID 6198c8cf-cb3b-4cfd-8e44-eac08ad6e433
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,7 +54,7 @@ function Test-MPEIDC1147 {
 
     try {
         $Result = & {
-        if (-not (Test-EIDCHybrid)) { return Skip-EIDCCloud }; $ids = @(Get-EIDCSyncUser).id; Test-EIDCNone (Get-EIDCData users | Where-Object { $_.id -in $ids -and (Test-EIDCOld $_.signInActivity.lastSignInDateTime 30) -and (Test-EIDCOld $_.signInActivity.lastNonInteractiveSignInDateTime 30) })
+        if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; $ids = @(Get-EIDCSyncUser).id; Test-EIDCNone (Get-EIDCData users | Where-Object { $_.id -in $ids -and (Test-EIDCOld $_.signInActivity.lastSignInDateTime 30) -and (Test-EIDCOld $_.signInActivity.lastNonInteractiveSignInDateTime 30) })
         } | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

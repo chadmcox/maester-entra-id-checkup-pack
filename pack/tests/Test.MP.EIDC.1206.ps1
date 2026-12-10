@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 0da96622-38d1-4c13-87fb-1ba0b036e845
+.GUID c6965755-916a-4109-b95d-cf1cc92ca958
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,7 +54,7 @@ function Test-MPEIDC1206 {
 
     try {
         $Result = & {
-        if (-not (Get-EIDCData domains | Where-Object { $_.authenticationType -eq "Federated" })) { return New-EIDCResult "Skipped" "No federated domains." }
+        if (-not (Get-EIDCData domains | Where-Object { $_.authenticationType -eq "Federated" })) { New-EIDCResult "Skipped" "No federated domains."; break }
             Test-EIDCNone (Get-EIDCData hrd | Where-Object { ($_.definition -join "") -match '"AllowCloudPasswordValidation"\s*:\s*true' })
         } | Select-Object -Last 1
     } catch {

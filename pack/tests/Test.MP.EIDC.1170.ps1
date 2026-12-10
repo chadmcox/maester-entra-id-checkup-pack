@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 24566f43-7063-49fa-8058-0b8de8b76427
+.GUID fb352356-4407-485d-aab4-f953ba88c2cb
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,7 +54,7 @@ function Test-MPEIDC1170 {
 
     try {
         $Result = & {
-        if (-not (Test-EIDCHybrid)) { return Skip-EIDCCloud }; $no = @(Get-EIDCData registration | Where-Object { -not $_.isMfaRegistered }).id; Test-EIDCNone (Get-EIDCMemberUser | Where-Object { $_.accountEnabled -and $_.onPremisesSyncEnabled -and $_.id -in $no -and (Test-EIDCOld $_.lastPasswordChangeDateTime 365) })
+        if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; $no = @(Get-EIDCData registration | Where-Object { -not $_.isMfaRegistered }).id; Test-EIDCNone (Get-EIDCMemberUser | Where-Object { $_.accountEnabled -and $_.onPremisesSyncEnabled -and $_.id -in $no -and (Test-EIDCOld $_.lastPasswordChangeDateTime 365) })
         } | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

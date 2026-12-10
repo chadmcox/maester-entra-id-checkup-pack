@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 6dd80abc-7425-4a50-b32f-504f4645d5c8
+.GUID e1dcc132-0e67-442c-bddb-a0f38e3580c4
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -55,7 +55,7 @@ function Test-MPEIDC1100 {
 
     try {
         $Result = & {
-        $g = Get-EIDCData groups | Where-Object { $_.displayName -eq "AAD DC Administrators" }; if (-not $g) { return New-EIDCResult "Skipped" "No Domain Services administrator group." }; $m = @(Get-EIDCGraphItem "groups/$($g.id)/members?`$select=id,userPrincipalName"); Test-EIDCPass ($m.Count -le 5) "$($m.Count) members."
+        $g = Get-EIDCData groups | Where-Object { $_.displayName -eq "AAD DC Administrators" }; if (-not $g) { New-EIDCResult "Skipped" "No Domain Services administrator group."; break }; $m = @(Get-EIDCGraphItem "groups/$($g.id)/members?`$select=id,userPrincipalName"); Test-EIDCPass ($m.Count -le 5) "$($m.Count) members."
         } | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
