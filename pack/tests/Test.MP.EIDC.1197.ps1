@@ -54,8 +54,11 @@ function Test-MPEIDC1197 {
 
     try {
         $Result = @(do {
-        $groups = @(Get-EIDCExclusionGroup); $reviews = ConvertTo-Json -InputObject @(Get-EIDCData reviews) -Depth 12
-            Test-EIDCNone ($groups | Where-Object { $reviews -notmatch $_.id })
+            $groups = @(Get-EIDCExclusionGroup)
+            # Only recurring reviews of the full membership count: /groups/{id}/members or /transitiveMembers.
+            # Guest-only or inactive-only filters add a path after members, so they do not match.
+            $query = @(Get-EIDCData reviews | Where-Object { $_.settings.recurrence.pattern } | ForEach-Object { $_.scope.query; $_.instanceEnumerationScope.query })
+            Test-EIDCNone ($groups | Where-Object { $id = $_.id; -not ($query | Where-Object { $_ -match "^/groups/$id/(members|transitiveMembers)$" }) })
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

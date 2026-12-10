@@ -54,7 +54,7 @@ function Test-MPEIDC1061 {
 
     try {
         $Result = @(do {
-        Test-EIDCNone (Get-EIDCPimRule "Approval_EndUser_Assignment" | Where-Object { $_.rule.setting.isApprovalRequired -and @($_.rule.setting.approvalStages.primaryApprovers).Count -lt 2 }) "Review"
+        Test-EIDCNone (Get-EIDCPimRule "Approval_EndUser_Assignment" | Where-Object { $_.rule.setting.isApprovalRequired -and (Get-EIDCApproverCount $_.rule.setting.approvalStages.primaryApprovers) -lt 2 }) "Review"
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

@@ -54,7 +54,12 @@ function Test-MPEIDC2031 {
 
     try {
         $Result = @(do {
-        Test-EIDCPass ([bool](Get-EIDCPartner | Where-Object { $_.tenantId -eq "9188040d-6c67-4c5b-b112-36a304b66dad" -and $_.tenantRestrictions })) "Looks for a tenant restrictions policy on the Microsoft accounts organization."
+            $msa = Get-EIDCPartner | Where-Object { $_.tenantId -eq "9188040d-6c67-4c5b-b112-36a304b66dad" } | Select-Object -First 1
+            $source = if ($null -ne $msa.tenantRestrictions) { "partner entry" } else { "default" }
+            $s = if ($null -ne $msa.tenantRestrictions) { $msa.tenantRestrictions } else { (Get-EIDCXtap).tenantRestrictions }
+            $detail = "source=$source; users=$($s.usersAndGroups.accessType) $($s.usersAndGroups.targets.target -join ','); apps=$($s.applications.accessType) $($s.applications.targets.target -join ',')"
+            if (Test-EIDCBlocked $s) { New-EIDCResult "Review" "Configured. $detail. Enforcement not verified: needs Global Secure Access, a corporate proxy or a Windows policy." }
+            else { New-EIDCResult "Fail" "Not blocked. $detail." }
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

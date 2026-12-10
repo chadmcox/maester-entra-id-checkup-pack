@@ -26,7 +26,7 @@ url: Microsoft Graph beta overview - https://learn.microsoft.com/graph/api/overv
 function Format-EIDCItem {
     param([object[]]$Item)
     $names = $Item | Select-Object -First 15 | ForEach-Object {
-        if ($_ -is [string]) { $_ } elseif ($_.userPrincipalName) { $_.userPrincipalName } elseif ($_.displayName) { $_.displayName } else { $_.id }
+        if ($_ -is [string]) { $_ } elseif ($_.userPrincipalName) { $_.userPrincipalName } elseif ($_.displayName -and $_.id) { "$($_.displayName) ($($_.id)$(if ($_.appId) { ", appId $($_.appId)" }))" } elseif ($_.displayName) { $_.displayName } else { $_.id }
     }
     "$($Item.Count): $($names -join '; ')"
 }

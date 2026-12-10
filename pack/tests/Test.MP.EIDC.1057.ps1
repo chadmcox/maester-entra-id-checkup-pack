@@ -53,7 +53,7 @@ function Test-MPEIDC1057 {
 
     try {
         $Result = @(do {
-        Test-EIDCNone (Get-EIDCMemberUser | Where-Object { $_.accountEnabled -and -not $_.usageLocation })
+            Test-EIDCNone (Get-EIDCMemberUser | Where-Object { $_.accountEnabled -and -not $_.usageLocation -and (@($_.assignedLicenses).Count -or @($_.licenseAssignmentStates | Where-Object { $_.error -and $_.error -ne "None" }).Count) })
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

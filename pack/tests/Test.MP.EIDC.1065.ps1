@@ -54,7 +54,13 @@ function Test-MPEIDC1065 {
 
     try {
         $Result = @(do {
-        Test-EIDCNone (Get-EIDCPimRule "Enablement_EndUser_Assignment" | Where-Object { $_.rule.enabledRules -notcontains "MultiFactorAuthentication" -and -not (Get-EIDCData pim | Where-Object { $_.policy.rules | Where-Object { $_.id -eq "AuthenticationContext_EndUser_Assignment" -and $_.isEnabled } }) })
+            $noMfa = @(Get-EIDCPimRule "Enablement_EndUser_Assignment" | Where-Object { $_.rule.enabledRules -notcontains "MultiFactorAuthentication" })
+            $context = @((Get-EIDCPimRule "AuthenticationContext_EndUser_Assignment" | Where-Object { $_.rule.isEnabled }).roleDefinitionId)
+            $none = @($noMfa | Where-Object { $_.roleDefinitionId -notin $context })
+            $contextOnly = @($noMfa | Where-Object { $_.roleDefinitionId -in $context })
+            if ($none.Count) { Test-EIDCNone $none }
+            elseif ($contextOnly.Count) { New-EIDCResult "Review" "Authentication context replaces MFA on activation. Confirm an enabled Conditional Access policy targets it: $(Format-EIDCItem $contextOnly)" }
+            else { Test-EIDCNone @() }
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

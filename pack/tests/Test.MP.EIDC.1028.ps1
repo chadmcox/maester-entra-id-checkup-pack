@@ -19,13 +19,13 @@ and (iii) to indemnify, hold harmless, and defend Us and Our suppliers from and
 against any claims or lawsuits, including attorneys` fees, that arise or result
 from the use or distribution of the Sample Code..
 .description
-Delete empty cloud security groups.
-url: Delete empty cloud security groups - https://learn.microsoft.com/entra/identity/users/groups-self-service-management
+Review empty cloud security groups.
+url: Review empty cloud security groups - https://learn.microsoft.com/entra/identity/users/groups-self-service-management
 #>
 function Test-MPEIDC1028 {
     <#
     .SYNOPSIS
-    Delete empty cloud security groups.
+    Review empty cloud security groups.
     .DESCRIPTION
     Empty groups clutter reviews and can later gain members who inherit forgotten access.
     Source check: EID-028 in the Entra ID Checkup module.
@@ -36,7 +36,7 @@ function Test-MPEIDC1028 {
     #>
     [MaesterTest(
         Id           = 'MP.EIDC.1028',
-        Title        = 'Delete empty cloud security groups',
+        Title        = 'Review empty cloud security groups',
         Product      = 'entra',
         Feature      = 'directory-hygiene',
         Area         = 'identity',
@@ -54,7 +54,10 @@ function Test-MPEIDC1028 {
 
     try {
         $Result = @(do {
-        $empty = @(Get-EIDCData groupmembers | Where-Object { -not $_.members }).id; Test-EIDCNone (Get-EIDCData groups | Where-Object { $_.id -in $empty -and $_.securityEnabled -and -not $_.onPremisesSyncEnabled -and $_.groupTypes -notcontains "Unified" -and -not $_.isAssignableToRole })
+            $empty = @(Get-EIDCData groupmembers | Where-Object { -not $_.members }).id
+            $caGroup = @(Get-EIDCPolicy | ForEach-Object { $_.conditions.users.includeGroups; $_.conditions.users.excludeGroups })
+            # Empty is not proof of unused: Conditional Access, role-assignable and licence groups are kept. App role, access package, PIM and Copilot use are not checked.
+            Test-EIDCNone (Get-EIDCData groups | Where-Object { $_.id -in $empty -and $_.securityEnabled -and -not $_.onPremisesSyncEnabled -and $_.groupTypes -notcontains "Unified" -and -not $_.isAssignableToRole -and -not @($_.assignedLicenses).Count -and $_.id -notin $caGroup }) "Review"
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

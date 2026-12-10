@@ -28,7 +28,7 @@ function Get-EIDCMethod { param($Id) (Get-EIDCData methods).authenticationMethod
 function Get-EIDCPimRule {
     param($RuleId, [string[]]$RoleId = @((Get-EIDCConstant 'criticalRoles').Keys))
     Get-EIDCData pim | Where-Object { $_.roleDefinitionId -in $RoleId } |
-        Select-Object @{ n = "displayName"; e = { (Get-EIDCConstant 'criticalRoles')[$_.roleDefinitionId] } },
+        Select-Object @{ n = "displayName"; e = { (Get-EIDCConstant 'criticalRoles')[$_.roleDefinitionId] } }, roleDefinitionId,
                       @{ n = "rule"; e = { $_.policy.rules | Where-Object { $_.id -eq $RuleId } } }
 }
 
@@ -48,4 +48,14 @@ function Get-EIDCRoleUser {
     @($direct) + @(Get-EIDCData usersbasic | Where-Object { $_.id -in $nested }) | Sort-Object id -Unique
 }
 
+function Get-EIDCApproverCount {
+    param($Approver)
+    # A group counts as its members. The groupmembers dataset returns up to 20 per group, enough to tell if there are two.
+    $group = Get-EIDCData groupmembers
+    $n = @($Approver | ForEach-Object {
+        $id = $_.groupId
+        if ($id) { @(($group | Where-Object { $_.id -eq $id }).members).Count } elseif ($_.userId) { 1 } else { 0 }
+    } | Measure-Object -Sum).Sum
+    [int]$n
+}
 function Test-EIDCLicense { param($Plan) [bool](Get-EIDCData skus | ForEach-Object { $_.servicePlans } | Where-Object { $_.servicePlanName -match $Plan }) }
