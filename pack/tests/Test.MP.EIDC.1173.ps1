@@ -54,7 +54,7 @@ function Test-MPEIDC1173 {
 
     try {
         $Result = @(do {
-        Test-EIDCNone (Get-EIDCMemberUser | Where-Object { $_.otherMails -match "@(Get-EIDCConstant 'personalMail')" }) "Review"
+        Test-EIDCNone (Get-EIDCMemberUser | Where-Object { $_.otherMails -match "@$(Get-EIDCConstant 'personalMail')" }) "Review"
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
