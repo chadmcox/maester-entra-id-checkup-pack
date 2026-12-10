@@ -43,7 +43,7 @@ function Test-MPEIDC1065 {
         ResourceType = 'Tenant',
         Severity     = 'High',
         Control      = 'nist-800-53-r5:AC-2(7)',
-        Permission   = 'Graph:Application:RoleManagementPolicy.Read.Directory',
+        Permission   = ('Graph:Application:RoleManagementPolicy.Read.Directory', 'Graph:Application:Policy.Read.All'),
         Service      = 'Graph',
         Tag          = 'EIDC.PrivilegedAccess',
         Lifecycle    = 'Preview'
@@ -54,17 +54,22 @@ function Test-MPEIDC1065 {
 
     try {
         $Result = @(do {
+            # Per role: MFA on activation, or an authentication context that an enabled Conditional Access policy enforces with MFA.
+            # PIM falls back to MFA only when no Conditional Access policy targets the context; a disabled or report-only policy turns the fallback off.
             $noMfa = @(Get-EIDCPimRule "Enablement_EndUser_Assignment" | Where-Object { $_.rule.enabledRules -notcontains "MultiFactorAuthentication" })
-            $context = @((Get-EIDCPimRule "AuthenticationContext_EndUser_Assignment" | Where-Object { $_.rule.isEnabled }).roleDefinitionId)
-            $none = @($noMfa | Where-Object { $_.roleDefinitionId -notin $context })
-            $contextOnly = @($noMfa | Where-Object { $_.roleDefinitionId -in $context })
-            if ($none.Count) { Test-EIDCNone $none }
-            elseif ($contextOnly.Count) { New-EIDCResult "Review" "Authentication context replaces MFA on activation. Confirm an enabled Conditional Access policy targets it: $(Format-EIDCItem $contextOnly)" }
-            else { Test-EIDCNone @() }
+            $context = @(Get-EIDCPimRule "AuthenticationContext_EndUser_Assignment" | Where-Object { $_.rule.isEnabled -and $_.rule.claimValue })
+            $gap = @($noMfa | Where-Object {
+                $role = $_.roleDefinitionId
+                $claim = ($context | Where-Object { $_.roleDefinitionId -eq $role }).rule.claimValue
+                if (-not $claim) { return $true }
+                $target = @(Get-EIDCData ca | Where-Object { $_.conditions.applications.includeAuthenticationContextClassReferences -contains $claim })
+                $target.Count -and -not ($target | Where-Object { $_.state -eq "enabled" -and (Test-EIDCMfa $_) })
+            })
+            Test-EIDCNone $gap
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
-            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: RoleManagementPolicy.Read.Directory."
+            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: RoleManagementPolicy.Read.Directory, Policy.Read.All."
         } else {
             Add-MtTestResultDetail -SkippedBecause Error -SkippedError $_
         }

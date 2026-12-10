@@ -44,10 +44,17 @@ function Test-EIDCNoLocationExclusion { param($p) -not $p.conditions.locations.e
 
 function Test-EIDCNoRisk { param($p) -not $p.conditions.signInRiskLevels -and -not $p.conditions.userRiskLevels }
 
+# On a Fail, name report-only policies that would have matched, so the fix is to turn one on rather than build a new one.
+function Get-EIDCReportOnlyNote {
+    param([scriptblock]$Match)
+    $ro = @(Get-EIDCData ca | Where-Object { $_.state -eq "enabledForReportingButNotEnforced" } | Where-Object $Match)
+    if ($ro.Count) { " Exists but report-only: $(@($ro | ForEach-Object { "$($_.displayName) ($($_.id))" }) -join '; ')." }
+}
+
 function Test-EIDCPolicy {
     param([scriptblock]$Match, [string]$Missing = "No enabled policy matches.")
     $found = @(Get-EIDCPolicy | Where-Object $Match)
-    if ($found.Count) { New-EIDCResult "Pass" "Matched $(Format-EIDCItem $found). Review exclusions." } else { New-EIDCResult "Fail" $Missing }
+    if ($found.Count) { New-EIDCResult "Pass" "Matched $(Format-EIDCItem $found). Review exclusions." } else { New-EIDCResult "Fail" "$Missing$(Get-EIDCReportOnlyNote $Match)" }
 }
 
 function Test-EIDCRoleCoverage {
@@ -57,7 +64,7 @@ function Test-EIDCRoleCoverage {
         $role = $_
         -not ($found | Where-Object { (Test-EIDCAllUsers $_) -or $_.conditions.users.includeRoles -contains $role })
     } | ForEach-Object { (Get-EIDCConstant 'criticalRoles')[$_] }
-    if (@($uncovered).Count) { New-EIDCResult "Fail" "Roles not covered $(Format-EIDCItem @($uncovered))" } else { New-EIDCResult "Pass" "All critical roles covered. Review exclusions." }
+    if (@($uncovered).Count) { New-EIDCResult "Fail" "Roles not covered $(Format-EIDCItem @($uncovered)).$(Get-EIDCReportOnlyNote $Match)" } else { New-EIDCResult "Pass" "All critical roles covered. Review exclusions." }
 }
 
 function Test-EIDCStrong { param($p) $p.grantControls.authenticationStrength.id -eq (Get-EIDCConstant 'phishResistant') }

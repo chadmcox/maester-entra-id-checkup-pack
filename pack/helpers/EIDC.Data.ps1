@@ -89,6 +89,7 @@ function Get-EIDCSource {
         active      = 'roleManagement/directory/roleAssignmentScheduleInstances?$expand=principal'
         pim         = 'policies/roleManagementPolicyAssignments?$filter=scopeId eq ''/'' and scopeType eq ''DirectoryRole''&$expand=policy($expand=rules)'
         reviews     = 'identityGovernance/accessReviews/definitions'
+        roledefs    = 'roleManagement/directory/roleDefinitions?$select=id,displayName'
         riskyusers  = 'identityProtection/riskyUsers?$filter=riskState eq ''atRisk'''
         detections  = 'identityProtection/riskDetections?$filter=riskState eq ''atRisk'''
         riskysps    = 'identityProtection/riskyServicePrincipals?$filter=riskState eq ''atRisk'''

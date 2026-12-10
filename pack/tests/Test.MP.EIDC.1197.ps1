@@ -55,10 +55,14 @@ function Test-MPEIDC1197 {
     try {
         $Result = @(do {
             $groups = @(Get-EIDCExclusionGroup)
-            # Only recurring reviews of the full membership count: /groups/{id}/members or /transitiveMembers.
-            # Guest-only or inactive-only filters add a path after members, so they do not match.
-            $query = @(Get-EIDCData reviews | Where-Object { $_.settings.recurrence.pattern } | ForEach-Object { $_.scope.query; $_.instanceEnumerationScope.query })
-            Test-EIDCNone ($groups | Where-Object { $id = $_.id; -not ($query | Where-Object { $_ -match "^/groups/$id/(members|transitiveMembers)$" }) })
+            # Only recurring, unfinished reviews of the full membership count: /groups/{id}/members or /transitiveMembers,
+            # or ./members under an instance scope of that one group. A guest-only filter adds text after members, so it does not match.
+            # An inactive-users review uses the same query with inactiveDuration, so it is left out by type.
+            $review = @(Get-EIDCData reviews | Where-Object { $_.settings.recurrence.pattern.type -and $_.status -ne "Completed" -and -not $_.scope.inactiveDuration -and $_.scope.'@odata.type' -notmatch "InactiveUsers" })
+            Test-EIDCNone ($groups | Where-Object {
+                $id = $_.id
+                -not ($review | Where-Object { $_.scope.query -match "^/groups/$id/(members|transitiveMembers)$" -or ($_.scope.query -match "^\./(members|transitiveMembers)$" -and $_.instanceEnumerationScope.query -eq "/groups/$id") })
+            })
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
