@@ -1,0 +1,82 @@
+<#PSScriptInfo
+.VERSION 2026.12
+.GUID 191bd83a-fecc-4f00-a8a7-5ce7517de6be
+.AUTHOR Chad Cox
+    https://blogs.technet.microsoft.com/chadcox/
+    https://github.com/chadmcox
+.COMPANYNAME
+.COPYRIGHT This Sample Code is provided for the purpose of illustration only and is not
+intended to be used in a production environment.  THIS SAMPLE CODE AND ANY
+RELATED INFORMATION ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER
+EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND/OR FITNESS FOR A PARTICULAR PURPOSE.  We grant You a
+nonexclusive, royalty-free right to use and modify the Sample Code and to
+reproduce and distribute the object code form of the Sample Code, provided
+that You agree: (i) to not use Our name, logo, or trademarks to market Your
+software product in which the Sample Code is embedded; (ii) to include a valid
+copyright notice on Your software product in which the Sample Code is embedded;
+and (iii) to indemnify, hold harmless, and defend Us and Our suppliers from and
+against any claims or lawsuits, including attorneys` fees, that arise or result
+from the use or distribution of the Sample Code..
+.description
+Fix group licensing errors.
+url: Fix group licensing errors - https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses
+#>
+function Test-MPEIDC1085 {
+    <#
+    .SYNOPSIS
+    Fix group licensing errors.
+    .DESCRIPTION
+    Users in the listed groups didn't get licenses they should have.
+    Source check: EID-085 in the Entra ID Checkup module.
+    .EXAMPLE
+    Test-MPEIDC1085
+    .LINK
+    https://learn.microsoft.com/microsoft-365/admin/manage/manage-group-licenses
+    #>
+    [MaesterTest(
+        Id           = 'MP.EIDC.1085',
+        Title        = 'Fix group licensing errors',
+        Product      = 'entra',
+        Feature      = 'licensing-readiness',
+        Area         = 'identity',
+        ResourceType = 'Tenant',
+        Severity     = 'Low',
+        Permission   = 'Graph:Application:Group.Read.All',
+        Service      = 'Graph',
+        Tag          = 'EIDC.LicensingReadiness',
+        Lifecycle    = 'Preview',
+        LongRunning
+    )]
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param()
+
+    try {
+        $Result = @(do {
+        Test-EIDCNone (Get-EIDCGraphItem "groups?`$filter=hasMembersWithLicenseErrors eq true&`$select=id,displayName")
+        } while ($false)) | Select-Object -Last 1
+    } catch {
+        if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
+            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Group.Read.All."
+        } else {
+            Add-MtTestResultDetail -SkippedBecause Error -SkippedError $_
+        }
+        return $null
+    }
+
+    switch ($Result.Status) {
+        'Pass' {
+            Add-MtTestResultDetail -Result "Well done. $($Result.Evidence)"
+            return $true
+        }
+        'Fail' {
+            Add-MtTestResultDetail -Result "$($Result.Evidence)" -Severity 'Low'
+            return $false
+        }
+        default {
+            Add-MtTestResultDetail -SkippedBecause Custom -SkippedCustomReason "$($Result.Status): $($Result.Evidence)"
+            return $null
+        }
+    }
+}
