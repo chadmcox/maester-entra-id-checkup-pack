@@ -209,3 +209,22 @@ Describe 'MP.EIDC.2031 tenant restrictions for personal Microsoft accounts' {
         Should -Invoke Add-MtTestResultDetail -ParameterFilter { $SkippedCustomReason -match '^Review: Blocked except the listed apps' }
     }
 }
+
+Describe 'Personal email checks' {
+    BeforeEach { Mock Add-MtTestResultDetail {} }
+
+    It 'MP.EIDC.1127 asks for review of a guest with a personal mail domain' {
+        Set-EIDCScenario @{ '^users\|' = @(@{ id = 'u1'; userType = 'Guest'; mail = 'guest1@gmail.example' }, @{ id = 'u2'; userType = 'Guest'; mail = 'guest2@contoso.example' }) }
+        Test-MPEIDC1127 | Should -BeNullOrEmpty
+        Should -Invoke Add-MtTestResultDetail -ParameterFilter { $SkippedCustomReason -match '^Review: 1:' }
+    }
+    It 'MP.EIDC.1127 passes when no guest uses a personal mail domain' {
+        Set-EIDCScenario @{ '^users\|' = @(@{ id = 'u2'; userType = 'Guest'; mail = 'guest2@contoso.example' }) }
+        Test-MPEIDC1127 | Should -Be $true
+    }
+    It 'MP.EIDC.1173 asks for review of a member with a personal other mail' {
+        Set-EIDCScenario @{ '^users\|' = @(@{ id = 'u3'; userType = 'Member'; otherMails = @('member3@outlook.example') }, @{ id = 'u4'; userType = 'Member'; otherMails = @('member4@contoso.example') }) }
+        Test-MPEIDC1173 | Should -BeNullOrEmpty
+        Should -Invoke Add-MtTestResultDetail -ParameterFilter { $SkippedCustomReason -match '^Review: 1:' }
+    }
+}
