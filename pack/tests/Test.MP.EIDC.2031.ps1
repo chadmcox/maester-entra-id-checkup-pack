@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 318ce4e7-c772-49be-8529-e45b74f82afd
+.GUID 80a5b0ef-4560-472f-8991-2ad21846595c
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC2031 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCPass ([bool](Get-EIDCPartner | Where-Object { $_.tenantId -eq "9188040d-6c67-4c5b-b112-36a304b66dad" -and $_.tenantRestrictions })) "Looks for a tenant restrictions policy on the Microsoft accounts organization."
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Policy.Read.All."

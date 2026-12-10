@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 06f251e3-4310-42c8-bd93-7e1c6cff3f14
+.GUID 8401674e-b300-43e7-b886-50a1f563c98e
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1038 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCNone (Get-EIDCData devices | Where-Object { Test-EIDCOld $_.approximateLastSignInDateTime 180 })
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Device.Read.All."

@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 2e20daee-863d-4e47-9d7c-8212e07bff13
+.GUID 6aa7ca15-57cc-495d-962d-169ff55cff72
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -29,20 +29,23 @@ function Invoke-EIDCGraph {
     param([Parameter(Mandatory)][string]$Uri)
 
     $path, $query = $Uri -split '\?', 2
-    $parameters = @{ RelativeUri = $path; ApiVersion = 'beta' }
     $extra = @{}
+    $select = $null
+    $filter = $null
     foreach ($pair in @($query -split '&' | Where-Object { $_ })) {
         $key, $value = $pair -split '=', 2
         $key = [uri]::UnescapeDataString($key)
         $value = [uri]::UnescapeDataString($value)
         switch ($key) {
-            '$select' { $parameters.Select = $value -split ',' }
-            '$filter' { $parameters.Filter = $value }
+            '$select' { $select = $value -split ',' }
+            '$filter' { $filter = $value }
             default { $extra[$key] = $value }
         }
     }
-    if ($extra.Count) { $parameters.QueryParameters = $extra }
-    Invoke-MtGraphRequest @parameters
+    if ($select -and $filter) { Invoke-MtGraphRequest -RelativeUri $path -ApiVersion 'beta' -Select $select -Filter $filter -QueryParameters $extra }
+    elseif ($select) { Invoke-MtGraphRequest -RelativeUri $path -ApiVersion 'beta' -Select $select -QueryParameters $extra }
+    elseif ($filter) { Invoke-MtGraphRequest -RelativeUri $path -ApiVersion 'beta' -Filter $filter -QueryParameters $extra }
+    else { Invoke-MtGraphRequest -RelativeUri $path -ApiVersion 'beta' -QueryParameters $extra }
 }
 
 function Get-EIDCGraphItem {

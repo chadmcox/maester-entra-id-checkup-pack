@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 6198c8cf-cb3b-4cfd-8e44-eac08ad6e433
+.GUID 15ae200d-d750-42ad-ba17-de2a7f3ffd7e
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1147 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; $ids = @(Get-EIDCSyncUser).id; Test-EIDCNone (Get-EIDCData users | Where-Object { $_.id -in $ids -and (Test-EIDCOld $_.signInActivity.lastSignInDateTime 30) -and (Test-EIDCOld $_.signInActivity.lastNonInteractiveSignInDateTime 30) })
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: AuditLog.Read.All, GroupMember.Read.All, Organization.Read.All, RoleEligibilitySchedule.Read.Directory, RoleManagement.Read.Directory, User.Read.All, User.ReadBasic.All."

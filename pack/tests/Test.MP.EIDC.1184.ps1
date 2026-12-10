@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 607fcb67-ed8f-44d3-ac84-2a215820bc35
+.GUID 94fc1f63-941a-4aec-a1b1-dd0b95a0433d
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1184 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         New-EIDCResult "Review" "$(@(Get-EIDCRoleUser).Count) privileged users. P2 present: $(Test-EIDCLicense 'AAD_PREMIUM_P2'). Confirm each is licensed."
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: GroupMember.Read.All, LicenseAssignment.Read.All, RoleEligibilitySchedule.Read.Directory, RoleManagement.Read.Directory, User.Read.All, User.ReadBasic.All."

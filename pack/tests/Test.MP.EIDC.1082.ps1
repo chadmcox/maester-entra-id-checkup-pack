@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 1fc23575-0b94-427d-88c8-b3b57e323e42
+.GUID 2bda2ba3-f27c-4f8d-83e5-2c5db7a56b26
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -57,10 +57,10 @@ function Test-MPEIDC1082 {
     )
 
     try {
-        $Result = & {
+        $Result = @(do {
         if (-not $EmergencyAccountId.Count) { New-EIDCResult "Skipped" "Provide -EmergencyAccountId."; break }
             Test-EIDCNone (Get-EIDCRegistration $EmergencyAccountId | Where-Object { -not ($_.methodsRegistered -match "fido2|passKey|x509") })
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: AuditLog.Read.All."

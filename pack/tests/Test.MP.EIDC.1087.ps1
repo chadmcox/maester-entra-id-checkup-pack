@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 6ec307e8-86e4-49f4-9253-8ca62538b966
+.GUID 796e149c-f060-4abe-b8bd-c5fcf789053f
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,9 +54,9 @@ function Test-MPEIDC1087 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCNone (Get-EIDCAuditSummary (Get-EIDCAudit "activityDisplayName eq 'Consent to application'" 30)) "Review"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: AuditLog.Read.All."

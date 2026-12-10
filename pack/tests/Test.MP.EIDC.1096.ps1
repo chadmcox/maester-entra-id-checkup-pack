@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 862726cb-0541-4049-952e-a09b87ef8df6
+.GUID 861da387-c0f0-45de-8d94-d7352ecd5f80
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,9 +54,9 @@ function Test-MPEIDC1096 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; $t = (Get-EIDCData org).onPremisesLastSyncDateTime; $errors = @(Get-EIDCGraphItem "users?`$filter=$([uri]::EscapeDataString('onPremisesProvisioningErrors/any(p:p/category eq ''PropertyConflict'')'))&`$count=true&`$select=id,userPrincipalName"); Test-EIDCPass (-not (Test-EIDCOld $t 1) -and -not $errors.Count) "lastSync=$t; provisioning conflicts=$($errors.Count)"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Organization.Read.All, User.Read.All."

@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID f7c94fb4-87a7-4b61-a790-6a02dd4181d7
+.GUID 8dcfb891-eef3-4a9e-83ce-4fd427424d7e
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -58,9 +58,9 @@ function Test-MPEIDC1025 {
     )
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCNone (Get-EIDCSignInUser | Where-Object { $_.accountEnabled -and $_.onPremisesSyncEnabled -and (Test-EIDCOld $_.createdDateTime $StaleDays) -and (Test-EIDCOld $_.signInActivity.lastSuccessfulSignInDateTime $StaleDays) })
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: AuditLog.Read.All, User.Read.All."

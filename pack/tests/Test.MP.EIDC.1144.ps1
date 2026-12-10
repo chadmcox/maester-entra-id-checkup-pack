@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 70bd840e-56c7-4bb2-803d-dd0a9ed11e0c
+.GUID f58dbfc6-9f5f-48c0-8222-ff687a713d2a
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1144 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; New-EIDCResult "Review" "Review sign-ins for: $(Format-EIDCItem @(Get-EIDCSyncUser))"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: GroupMember.Read.All, Organization.Read.All, RoleEligibilitySchedule.Read.Directory, RoleManagement.Read.Directory, User.Read.All, User.ReadBasic.All."

@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID cb866596-1172-4ecc-98bf-812cf1f3d21c
+.GUID 2a743604-3eb6-488d-beb0-1ac1296783ed
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,10 +54,10 @@ function Test-MPEIDC1213 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         $total = @(Get-EIDCData usersbasic | Where-Object { $_.accountEnabled -and $_.userType -eq "Member" }).Count
             Test-EIDCNone (Get-EIDCExclusionGroup | Where-Object { @(Get-EIDCGraphItem "groups/$($_.id)/transitiveMembers/microsoft.graph.user?`$select=id").Count -gt ($total * 0.1) }) "Review"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Group.Read.All, GroupMember.Read.All, Policy.Read.All, User.Read.All, User.ReadBasic.All."

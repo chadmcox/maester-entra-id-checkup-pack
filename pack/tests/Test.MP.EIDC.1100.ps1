@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID e1dcc132-0e67-442c-bddb-a0f38e3580c4
+.GUID c287840e-ded7-42f3-b656-746e374d6b3e
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,9 +54,9 @@ function Test-MPEIDC1100 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         $g = Get-EIDCData groups | Where-Object { $_.displayName -eq "AAD DC Administrators" }; if (-not $g) { New-EIDCResult "Skipped" "No Domain Services administrator group."; break }; $m = @(Get-EIDCGraphItem "groups/$($g.id)/members?`$select=id,userPrincipalName"); Test-EIDCPass ($m.Count -le 5) "$($m.Count) members."
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Group.Read.All, GroupMember.Read.All, User.ReadBasic.All."

@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 2995510f-4367-4e98-8161-138fe7752028
+.GUID 1b66fe7d-0b2c-4c42-b739-6a2b6a79c420
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC2004 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCPass (Test-EIDCBlocked (Get-EIDCXtap).b2bDirectConnectInbound) "Default direct connect inbound."
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Policy.Read.All."

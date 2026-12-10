@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 4b656311-33bb-4853-b071-333b68a44350
+.GUID f7361223-712c-4ac4-b06c-a2506867e3aa
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1029 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         $empty = @(Get-EIDCData groupmembers | Where-Object { -not $_.members }).id; Test-EIDCNone (Get-EIDCData groups | Where-Object { $_.id -in $empty -and $_.onPremisesSyncEnabled })
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Group.Read.All."

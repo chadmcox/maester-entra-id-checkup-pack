@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID f662fc0d-d1af-4274-84e4-65dd7582cb00
+.GUID 4d54ad77-96d8-4b92-ba1d-a93a0edb4107
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1071 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         New-EIDCResult "Review" "Operating systems in use: $((Get-EIDCData devices | Group-Object operatingSystem | ForEach-Object { "$($_.Name)=$($_.Count)" }) -join '; ')"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Device.Read.All."

@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 49f8994a-a214-4328-a423-a9064fb784f4
+.GUID 4d4826f7-0c25-464e-93fb-f734bfe9bba2
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1122 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         New-EIDCResult "Review" "Compare app assignment groups with policy include groups for $(@(Get-EIDCPolicy | Where-Object { -not (Test-EIDCAllApps $_) }).Count) app-scoped policies."
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Policy.Read.All."

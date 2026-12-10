@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 45e959f3-a58a-4058-9278-7bb097acb8f1
+.GUID 19d72b64-c9bb-46ca-b9e9-d7f242aa3c8c
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,10 +53,10 @@ function Test-MPEIDC1197 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         $groups = @(Get-EIDCExclusionGroup); $reviews = ConvertTo-Json -InputObject @(Get-EIDCData reviews) -Depth 12
             Test-EIDCNone ($groups | Where-Object { $reviews -notmatch $_.id })
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: AccessReview.Read.All, Group.Read.All, Policy.Read.All."

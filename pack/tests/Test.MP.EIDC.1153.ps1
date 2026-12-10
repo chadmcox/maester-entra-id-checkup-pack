@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 843d8c15-cc22-41d4-a4c8-f19dc456cf44
+.GUID 40d72def-7861-40fa-b085-3c2ea3e4d83e
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,9 +54,9 @@ function Test-MPEIDC1153 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCNone (@(Get-EIDCAuditSummary (Get-EIDCAudit "activityDisplayName eq 'Set domain authentication'" 30)) + @(Get-EIDCAuditSummary (Get-EIDCAudit "activityDisplayName eq 'Set DirSyncEnabled flag'" 30))) "Review"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: AuditLog.Read.All."

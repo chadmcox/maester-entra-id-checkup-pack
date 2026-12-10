@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 3e321dd5-f179-45d7-92e3-f8b1fed25197
+.GUID d316bf3a-1557-4c82-a0b1-206ffe9331ea
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1065 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCNone (Get-EIDCPimRule "Enablement_EndUser_Assignment" | Where-Object { $_.rule.enabledRules -notcontains "MultiFactorAuthentication" -and -not (Get-EIDCData pim | Where-Object { $_.policy.rules | Where-Object { $_.id -eq "AuthenticationContext_EndUser_Assignment" -and $_.isEnabled } }) })
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: RoleManagementPolicy.Read.Directory."

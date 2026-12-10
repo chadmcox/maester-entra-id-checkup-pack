@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 7d3c5340-59bb-4e84-9164-6d9e64a6f62a
+.GUID a0c9f59a-e4f6-451d-985a-16e069f4467b
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -57,9 +57,9 @@ function Test-MPEIDC2018 {
     )
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCUnapproved -Approved $ApprovedPartnerTenantId (Get-EIDCPartner | Where-Object { $a = Get-EIDCEffective $_ "automaticUserConsentSettings"; $a.inboundAllowed -or $a.outboundAllowed }).tenantId
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Policy.Read.All."

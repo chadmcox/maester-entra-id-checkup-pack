@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID ab15ea85-71c5-463f-8fdf-2fe8770ce3fa
+.GUID cabf36fe-771a-4d5e-9224-f3f3af4cf819
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1084 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; $t = (Get-EIDCData org).onPremisesLastPasswordSyncDateTime; Test-EIDCPass (-not (Test-EIDCOld $t 1)) "lastPasswordSync=$t"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Organization.Read.All."

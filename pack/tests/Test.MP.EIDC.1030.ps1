@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID d1440ebc-befc-4adf-b3d8-021769edd6a3
+.GUID 9d4d0245-d880-4ba9-a57d-fe8599c706ba
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1030 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         $p = Get-EIDCData lifecycle | Select-Object -First 1; Test-EIDCPass ($p.managedGroupTypes -eq "All" -and $p.alternateNotificationEmails) "managedGroupTypes=$($p.managedGroupTypes)"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Directory.Read.All."

@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 77c11d7f-7762-497e-aa7f-e31996806a2b
+.GUID 3f3c520a-1482-4041-a45f-cccd46edf24b
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -57,9 +57,9 @@ function Test-MPEIDC2024 {
     )
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCUnapproved -Approved $ApprovedPartnerTenantId (Get-EIDCData mto | Where-Object { $_.tenantId -ne $tenant }).tenantId
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: MultiTenantOrganization.ReadBasic.All."

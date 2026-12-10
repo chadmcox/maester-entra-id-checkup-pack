@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID ebedd433-7baf-4db6-a7d2-ce9c641a5866
+.GUID 187ecbb8-45eb-47ca-9640-696d0170e826
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC2006 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         $t = (Get-EIDCXtap).inboundTrust; Test-EIDCPass (-not ($t.isMfaAccepted -or $t.isCompliantDeviceAccepted -or $t.isHybridAzureADJoinedDeviceAccepted)) "mfa=$($t.isMfaAccepted); compliant=$($t.isCompliantDeviceAccepted); hybrid=$($t.isHybridAzureADJoinedDeviceAccepted)"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Policy.Read.All."

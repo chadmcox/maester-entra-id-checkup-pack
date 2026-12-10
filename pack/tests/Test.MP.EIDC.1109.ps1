@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID ffeb90d7-3084-47d6-ae8a-6ddfc24d2be5
+.GUID d11d59bc-77e6-4679-b585-59590a032a9d
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1109 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         New-EIDCResult "Review" "$(@(Get-EIDCThirdPartySp | Where-Object { $_.preferredSingleSignOnMode -and $_.tags -match 'CustomAppSingleSignOn|NonGallery' }).Count) non-gallery single sign-on apps."
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Application.Read.All."

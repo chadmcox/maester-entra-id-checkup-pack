@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID c6965755-916a-4109-b95d-cf1cc92ca958
+.GUID 68de533a-2176-4147-9ac7-05ce24cbf785
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,10 +53,10 @@ function Test-MPEIDC1206 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         if (-not (Get-EIDCData domains | Where-Object { $_.authenticationType -eq "Federated" })) { New-EIDCResult "Skipped" "No federated domains."; break }
             Test-EIDCNone (Get-EIDCData hrd | Where-Object { ($_.definition -join "") -match '"AllowCloudPasswordValidation"\s*:\s*true' })
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Domain.Read.All, Policy.Read.All."

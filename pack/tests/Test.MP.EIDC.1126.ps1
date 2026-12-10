@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID ceb77a2b-cd5a-431a-83f1-503ec712f6f0
+.GUID 3fb0a577-d174-4924-8183-b44a663ca187
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,9 +54,9 @@ function Test-MPEIDC1126 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         $n = @(Get-EIDCSignIn "status/errorCode eq 500011").Count; Test-EIDCPass ($n -le 100) "$n sign-ins with error 500011 in 3 days."
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: AuditLog.Read.All."

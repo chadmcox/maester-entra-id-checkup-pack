@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID 3ca02f23-2179-4b05-8790-a2e14c89f54e
+.GUID c3a778c2-1928-4e66-a1f0-32b1051ecb27
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1196 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         if ((Get-EIDCMethod "TemporaryAccessPass").state -ne "enabled") { New-EIDCResult "Pass" "Temporary Access Pass is disabled."; break }; if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; New-EIDCResult "Review" "Confirm these are excluded from Temporary Access Pass: $(Format-EIDCItem @(Get-EIDCSyncUser))"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: GroupMember.Read.All, Organization.Read.All, Policy.Read.AuthenticationMethod, RoleEligibilitySchedule.Read.Directory, RoleManagement.Read.Directory, User.Read.All, User.ReadBasic.All."

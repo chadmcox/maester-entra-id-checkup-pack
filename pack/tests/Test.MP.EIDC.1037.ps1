@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID f9a8558b-6c3a-410b-bcad-95692243c3f9
+.GUID 8f46cf5a-6004-48c2-ae82-d9445dcae6d8
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1037 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCNone (Get-EIDCData usersbasic | Where-Object { $_.identities.issuer -contains "MicrosoftAccount" -and (@(Get-EIDCData domains).id -contains ($_.mail -split "@")[-1]) })
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Domain.Read.All, User.Read.All."

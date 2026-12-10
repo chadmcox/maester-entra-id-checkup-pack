@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID e6947366-e133-4723-bf32-85074e718de1
+.GUID 6dc0606a-d30c-4646-9383-c19f4d4db3a6
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -53,9 +53,9 @@ function Test-MPEIDC1062 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         Test-EIDCNone (Get-EIDCData eligible | Group-Object roleDefinitionId | Where-Object { (Get-EIDCConstant 'criticalRoles').Contains($_.Name) -and $_.Count -gt 10 } | ForEach-Object { "$((Get-EIDCConstant 'criticalRoles')[$_.Name])=$($_.Count)" }) "Review"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: RoleEligibilitySchedule.Read.Directory."

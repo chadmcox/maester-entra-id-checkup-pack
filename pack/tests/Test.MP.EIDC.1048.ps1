@@ -1,6 +1,6 @@
 <#PSScriptInfo
 .VERSION 2026.12
-.GUID ee68e467-e768-4d2a-92d1-eb8108878b65
+.GUID e46a8021-aec7-45c8-8b37-844bf7974d90
 .AUTHOR Chad Cox
     https://blogs.technet.microsoft.com/chadcox/
     https://github.com/chadmcox
@@ -54,9 +54,9 @@ function Test-MPEIDC1048 {
     param()
 
     try {
-        $Result = & {
+        $Result = @(do {
         $admins = @(Get-EIDCRoleUser).id; Test-EIDCNone (Get-EIDCSpName (Get-EIDCGrant -ConsentType "Principal" | Where-Object { $_.principalId -in $admins }).clientId) "Review"
-        } | Select-Object -Last 1
+        } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
             Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Application.Read.All, Directory.Read.All, GroupMember.Read.All, RoleEligibilitySchedule.Read.Directory, RoleManagement.Read.Directory, User.Read.All, User.ReadBasic.All."
