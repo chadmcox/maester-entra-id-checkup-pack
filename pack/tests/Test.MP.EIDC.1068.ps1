@@ -59,7 +59,8 @@ function Test-MPEIDC1068 {
             $critical = Get-EIDCConstant 'criticalRoles'
             $name = @{}
             try { Get-EIDCData roledefs | ForEach-Object { $name[$_.id] = $_.displayName } } catch { }
-            Test-EIDCNone (Get-EIDCData pim | ForEach-Object {
+            # Critical roles first, so they show in the evidence even when every role is over the limit.
+            Test-EIDCNone (Get-EIDCData pim | Sort-Object { -not $critical.Contains($_.roleDefinitionId) } | ForEach-Object {
                 $role = $_.roleDefinitionId
                 $limit = if ($critical.Contains($role)) { 2 } else { 6 }
                 $max = ($_.policy.rules | Where-Object { $_.id -eq "Expiration_EndUser_Assignment" }).maximumDuration
