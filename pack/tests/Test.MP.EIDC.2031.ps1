@@ -54,7 +54,18 @@ function Test-MPEIDC2031 {
 
     try {
         $Result = @(do {
-        Test-EIDCPass ([bool](Get-EIDCPartner | Where-Object { $_.tenantId -eq "9188040d-6c67-4c5b-b112-36a304b66dad" -and $_.tenantRestrictions })) "Looks for a tenant restrictions policy on the Microsoft accounts organization."
+            # The Microsoft accounts entry inherits the default tenant restrictions when its own setting is empty.
+            $msa = Get-EIDCPartner | Where-Object { $_.tenantId -eq "9188040d-6c67-4c5b-b112-36a304b66dad" } | Select-Object -First 1
+            $source = if ($null -ne $msa.tenantRestrictions) { "partner entry" } else { "default" }
+            $s = Get-EIDCEffective $msa "tenantRestrictions"
+            $users = $s.usersAndGroups; $apps = $s.applications
+            $detail = "source=$source; users=$($users.accessType) $($users.targets.target -join ','); apps=$($apps.accessType) $($apps.targets.target -join ',')"
+            $note = "Enforcement not verified: needs Global Secure Access, a corporate proxy or a Windows policy."
+            $allApps = $apps.targets.target -contains "AllApplications"
+            if ($users.accessType -eq "blocked" -and $apps.accessType -eq "blocked" -and $allApps) { New-EIDCResult "Review" "Blocked for all apps. $detail. $note" }
+            elseif ($apps.accessType -eq "allowed" -and -not $allApps -and $apps.targets) { New-EIDCResult "Review" "Blocked except the listed apps. $detail. $note" }
+            elseif ($apps.accessType -eq "blocked") { New-EIDCResult "Fail" "Only the listed apps are blocked. $detail." }
+            else { New-EIDCResult "Fail" "Not blocked. $detail." }
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

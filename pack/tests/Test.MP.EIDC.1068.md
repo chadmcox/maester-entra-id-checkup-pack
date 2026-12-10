@@ -1,8 +1,8 @@
-Long activations behave like standing access. This flags critical roles that allow more than 8 hours.
+Long activations behave like standing access. This flags critical roles that allow more than 2 hours and other admin roles that allow more than 6 hours.
 
 #### Remediation action
 
-Set the maximum activation duration to 8 hours or less.
+Set the maximum activation duration to 2 hours or less for critical roles, and 6 hours or less for other admin roles.
 
 #### Related links
 

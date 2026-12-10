@@ -27,7 +27,7 @@ function Test-MPEIDC1068 {
     .SYNOPSIS
     Keep role activations short.
     .DESCRIPTION
-    Long activations behave like standing access. This flags critical roles that allow more than 8 hours.
+    Long activations behave like standing access. This flags critical roles that allow more than 2 hours and other admin roles that allow more than 6 hours.
     Source check: EID-068 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC1068
@@ -43,7 +43,7 @@ function Test-MPEIDC1068 {
         ResourceType = 'Tenant',
         Severity     = 'Medium',
         Control      = 'nist-800-53-r5:AC-2(7)',
-        Permission   = 'Graph:Application:RoleManagementPolicy.Read.Directory',
+        Permission   = ('Graph:Application:RoleManagementPolicy.Read.Directory', 'Graph:Application:RoleManagement.Read.Directory'),
         Service      = 'Graph',
         Tag          = 'EIDC.PrivilegedAccess',
         Lifecycle    = 'Preview'
@@ -54,11 +54,25 @@ function Test-MPEIDC1068 {
 
     try {
         $Result = @(do {
-        Test-EIDCNone (Get-EIDCPimRule "Expiration_EndUser_Assignment" | Where-Object { $_.rule.maximumDuration -and [System.Xml.XmlConvert]::ToTimeSpan($_.rule.maximumDuration).TotalHours -gt 8 })
+            # Maximum activation (Expiration_EndUser_Assignment of each role's own policy): critical roles 2 hours, every other directory role 6 hours.
+            # Only a duration above the limit fails. A missing or unreadable duration is reported, never passed.
+            $critical = Get-EIDCConstant 'criticalRoles'
+            $name = @{}
+            try { Get-EIDCData roledefs | ForEach-Object { $name[$_.id] = $_.displayName } } catch { }
+            # Critical roles first, so they show in the evidence even when every role is over the limit.
+            Test-EIDCNone (Get-EIDCData pim | Sort-Object { -not $critical.Contains($_.roleDefinitionId) } | ForEach-Object {
+                $role = $_.roleDefinitionId
+                $limit = if ($critical.Contains($role)) { 2 } else { 6 }
+                $max = ($_.policy.rules | Where-Object { $_.id -eq "Expiration_EndUser_Assignment" }).maximumDuration
+                $hours = try { [System.Xml.XmlConvert]::ToTimeSpan($max).TotalHours } catch { $null }
+                $label = "$(if ($name[$role]) { $name[$role] } else { $critical[$role] }) (role $role, policy $($_.policyId))"
+                if ($null -eq $hours) { "$label`: duration '$max' missing or unreadable, limit ${limit}h" }
+                elseif ($hours -gt $limit) { "$label`: $max is ${hours}h, limit ${limit}h" }
+            })
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
-            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: RoleManagementPolicy.Read.Directory."
+            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: RoleManagementPolicy.Read.Directory, RoleManagement.Read.Directory."
         } else {
             Add-MtTestResultDetail -SkippedBecause Error -SkippedError $_
         }
