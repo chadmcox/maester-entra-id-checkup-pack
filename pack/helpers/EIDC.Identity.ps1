@@ -1,0 +1,51 @@
+<#PSScriptInfo
+.VERSION 2026.12
+.GUID d2014460-e997-445b-ae18-639c9cf69fd2
+.AUTHOR Chad Cox
+    https://blogs.technet.microsoft.com/chadcox/
+    https://github.com/chadmcox
+.COMPANYNAME
+.COPYRIGHT This Sample Code is provided for the purpose of illustration only and is not
+intended to be used in a production environment.  THIS SAMPLE CODE AND ANY
+RELATED INFORMATION ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER
+EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND/OR FITNESS FOR A PARTICULAR PURPOSE.  We grant You a
+nonexclusive, royalty-free right to use and modify the Sample Code and to
+reproduce and distribute the object code form of the Sample Code, provided
+that You agree: (i) to not use Our name, logo, or trademarks to market Your
+software product in which the Sample Code is embedded; (ii) to include a valid
+copyright notice on Your software product in which the Sample Code is embedded;
+and (iii) to indemnify, hold harmless, and defend Us and Our suppliers from and
+against any claims or lawsuits, including attorneys` fees, that arise or result
+from the use or distribution of the Sample Code..
+.description
+Helper functions shared by the Entra ID Checkup pack tests.
+url: Microsoft Graph beta overview - https://learn.microsoft.com/graph/api/overview?view=graph-rest-beta
+#>
+
+function Get-EIDCMethod { param($Id) (Get-EIDCData methods).authenticationMethodConfigurations | Where-Object { $_.id -eq $Id } }
+
+function Get-EIDCPimRule {
+    param($RuleId, [string[]]$RoleId = @((Get-EIDCConstant 'criticalRoles').Keys))
+    Get-EIDCData pim | Where-Object { $_.roleDefinitionId -in $RoleId } |
+        Select-Object @{ n = "displayName"; e = { (Get-EIDCConstant 'criticalRoles')[$_.roleDefinitionId] } },
+                      @{ n = "rule"; e = { $_.policy.rules | Where-Object { $_.id -eq $RuleId } } }
+}
+
+function Get-EIDCRegistration { param($Ids) Get-EIDCData registration | Where-Object { $_.id -in $Ids } }
+
+function Get-EIDCRoleMember {
+    param([string[]]$RoleId = @((Get-EIDCConstant 'criticalRoles').Keys))
+    @(Get-EIDCData assignments) + @(Get-EIDCData eligible) | Where-Object { $_.roleDefinitionId -in $RoleId }
+}
+
+function Get-EIDCRoleUser {
+    param([string[]]$RoleId = @((Get-EIDCConstant 'criticalRoles').Keys))
+    $ids = (Get-EIDCRoleMember $RoleId | Where-Object { $_.principal.'@odata.type' -match "user$" }).principalId | Sort-Object -Unique
+    $direct = @(Get-EIDCData usersbasic | Where-Object { $_.id -in $ids })
+    $groupIds = (Get-EIDCRoleMember $RoleId | Where-Object { $_.principal.'@odata.type' -match "group$" }).principalId | Sort-Object -Unique
+    $nested = @($groupIds | ForEach-Object { Get-EIDCGraphItem "groups/$_/transitiveMembers/microsoft.graph.user?`$select=id" }).id
+    @($direct) + @(Get-EIDCData usersbasic | Where-Object { $_.id -in $nested }) | Sort-Object id -Unique
+}
+
+function Test-EIDCLicense { param($Plan) [bool](Get-EIDCData skus | ForEach-Object { $_.servicePlans } | Where-Object { $_.servicePlanName -match $Plan }) }
