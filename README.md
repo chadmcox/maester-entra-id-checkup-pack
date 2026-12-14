@@ -2,7 +2,7 @@
 
 A [Maester pack](https://maester.dev/docs/packs) of Entra ID checks that Maester doesn't already cover. Read-only.
 
-**Status:** first build (Wed Dec 9, 2026). **97 tests, not yet run against a tenant.** The same checks ran in the [Entra ID Checkup module](https://github.com/chadmcox/Entra-ID-Check-Up) against a test tenant, but this pack's code path (Maester's Graph calls) is only covered by unit tests with mocked data.
+**Status:** first build (Wed Dec 9, 2026). **98 tests, not yet run against a tenant.** The same checks ran in the [Entra ID Checkup module](https://github.com/chadmcox/Entra-ID-Check-Up) against a test tenant, but this pack's code path (Maester's Graph calls) is only covered by unit tests with mocked data.
 
 ```powershell
 Install-MtPack chadmcox/maester-entra-id-checkup-pack/pack
