@@ -19,15 +19,15 @@ and (iii) to indemnify, hold harmless, and defend Us and Our suppliers from and
 against any claims or lawsuits, including attorneys` fees, that arise or result
 from the use or distribution of the Sample Code..
 .description
-Decide how exclusion groups are protected.
-url: Decide how exclusion groups are protected - https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management
+Keep exclusion groups out of role-assignable groups.
+url: Keep exclusion groups out of role-assignable groups - https://learn.microsoft.com/entra/identity/role-based-access-control/admin-units-restricted-management
 #>
 function Test-MPEIDC1205 {
     <#
     .SYNOPSIS
-    Decide how exclusion groups are protected.
+    Keep exclusion groups out of role-assignable groups.
     .DESCRIPTION
-    Restricted management units and role-assignable groups both limit who can change membership.
+    A role-assignable group used as an exclusion mixes admin role holders with Conditional Access bypass.
     Source check: EID-205 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC1205
@@ -36,12 +36,12 @@ function Test-MPEIDC1205 {
     #>
     [MaesterTest(
         Id           = 'MP.EIDC.1205',
-        Title        = 'Decide how exclusion groups are protected',
+        Title        = 'Keep exclusion groups out of role-assignable groups',
         Product      = 'entra',
         Feature      = 'conditional-access',
         Area         = 'identity',
         ResourceType = 'Tenant',
-        Severity     = 'Info',
+        Severity     = 'Medium',
         Control      = 'nist-800-53-r5:AC-3',
         Permission   = ('Graph:Application:Group.Read.All', 'Graph:Application:Policy.Read.All'),
         Service      = 'Graph',
@@ -54,7 +54,7 @@ function Test-MPEIDC1205 {
 
     try {
         $Result = @(do {
-        Test-EIDCNone (Get-EIDCExclusionGroup | Where-Object { -not $_.onPremisesSyncEnabled -and -not $_.isAssignableToRole -and -not $_.isManagementRestricted }) "Review"
+        Test-EIDCNone (Get-EIDCExclusionGroup | Where-Object { -not $_.onPremisesSyncEnabled -and $_.isAssignableToRole }) "Review"
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
@@ -71,7 +71,7 @@ function Test-MPEIDC1205 {
             return $true
         }
         'Fail' {
-            Add-MtTestResultDetail -Result "$($Result.Evidence)" -Severity 'Info'
+            Add-MtTestResultDetail -Result "$($Result.Evidence)" -Severity 'Medium'
             return $false
         }
         default {

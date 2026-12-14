@@ -59,7 +59,12 @@ function Test-MPEIDC1082 {
     try {
         $Result = @(do {
         if (-not $EmergencyAccountId.Count) { New-EIDCResult "Skipped" "Provide -EmergencyAccountId."; break }
-            Test-EIDCNone (Get-EIDCRegistration $EmergencyAccountId | Where-Object { -not ($_.methodsRegistered -match "fido2|passKey|x509") })
+            $found = @(Get-EIDCRegistration $EmergencyAccountId)
+            $weak = @($found | Where-Object { -not ($_.methodsRegistered -match "fido2|passKey|x509") })
+            $unknown = @($EmergencyAccountId | Where-Object { $_ -notin $found.id })
+            # An ID with no registration record (typo, disabled or deleted account) was not checked, so it can't pass.
+            if (-not $weak.Count -and $unknown.Count) { New-EIDCResult "Review" "No registration record for $(Format-EIDCItem $unknown)." }
+            else { Test-EIDCNone $weak }
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

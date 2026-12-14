@@ -43,7 +43,7 @@ function Test-MPEIDC1028 {
         ResourceType = 'Tenant',
         Severity     = 'Low',
         Control      = 'nist-800-53-r5:CM-2',
-        Permission   = 'Graph:Application:Group.Read.All',
+        Permission   = ('Graph:Application:Group.Read.All', 'Graph:Application:Policy.Read.All'),
         Service      = 'Graph',
         Tag          = 'EIDC.DirectoryHygiene',
         Lifecycle    = 'Preview'
@@ -61,7 +61,7 @@ function Test-MPEIDC1028 {
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
-            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Group.Read.All."
+            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: Group.Read.All, Policy.Read.All."
         } else {
             Add-MtTestResultDetail -SkippedBecause Error -SkippedError $_
         }

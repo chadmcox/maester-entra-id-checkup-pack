@@ -43,7 +43,7 @@ function Test-MPEIDC1061 {
         ResourceType = 'Tenant',
         Severity     = 'Medium',
         Control      = 'nist-800-53-r5:AC-2(7)',
-        Permission   = 'Graph:Application:RoleManagementPolicy.Read.Directory',
+        Permission   = ('Graph:Application:RoleManagementPolicy.Read.Directory', 'Graph:Application:GroupMember.Read.All'),
         Service      = 'Graph',
         Tag          = 'EIDC.PrivilegedAccess',
         Lifecycle    = 'Preview'
@@ -58,7 +58,7 @@ function Test-MPEIDC1061 {
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
-            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: RoleManagementPolicy.Read.Directory."
+            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: RoleManagementPolicy.Read.Directory, GroupMember.Read.All."
         } else {
             Add-MtTestResultDetail -SkippedBecause Error -SkippedError $_
         }

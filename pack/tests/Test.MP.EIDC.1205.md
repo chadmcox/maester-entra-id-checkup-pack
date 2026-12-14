@@ -1,8 +1,8 @@
-Restricted management units and role-assignable groups both limit who can change membership.
+A role-assignable group used as an exclusion mixes admin role holders with Conditional Access bypass. This lists cloud exclusion groups that are role-assignable.
 
 #### Remediation action
 
-Choose one method for each listed group and record it.
+Use a separate, non-role-assignable group for exclusions, protected by a restricted management administrative unit (see MT.1035).
 
 #### Related links
 
