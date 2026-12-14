@@ -17,7 +17,7 @@ Install-MtPack chadmcox/maester-entra-id-checkup-pack/pack
 | [`unit-tests/`](unit-tests/) | Pester tests for this repository. Not part of the installed pack |
 | [`xtap-activity.kql`](xtap-activity.kql) | Cross-tenant sign-in volume by partner. Run it before you restrict a default |
 
-Test IDs are `MP.EIDC.NNNN`: `1000` + the module's EID number, `2000` + XTAP, `3000` + AGT, `4000` + GAP. For example, `EID-120` is `MP.EIDC.1120`. `MP.EIDC.4033` is new in this pack (`GAP-33`) and has no module check yet.
+Test IDs are `MP.EIDC.NNNN`: `1000` + the module's EID number, `2000` + XTAP, `3000` + AGT, `4000` + GAP. For example, `EID-120` is `MP.EIDC.1120`. `MP.EIDC.4033` (`GAP-33`) and `MP.EIDC.4034` (`GAP-34`) are new in this pack and have no module check yet.
 
 ## Settings
 
