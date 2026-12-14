@@ -101,3 +101,39 @@ function Test-EIDCRoleCoverage {
 }
 
 function Test-EIDCStrong { param($p) $p.grantControls.authenticationStrength.id -eq (Get-EIDCConstant 'phishResistant') }
+
+# Medium and high sign-in risk, every user-facing app, reauthentication every time, and nothing else that narrows the policy.
+function Test-EIDCRiskEveryTime {
+    param($p)
+    $c = $p.conditions
+    (Test-EIDCAllApps $p) -and -not $c.applications.excludeApplications -and
+    $c.signInRiskLevels -contains "medium" -and $c.signInRiskLevels -contains "high" -and -not $c.userRiskLevels -and
+    -not $c.locations -and -not $c.platforms -and -not $c.devices -and ($c.clientAppTypes.Count -eq 0 -or $c.clientAppTypes -contains "all") -and
+    $p.sessionControls.signInFrequency.isEnabled -and $p.sessionControls.signInFrequency.frequencyInterval -eq "everyTime"
+}
+
+# The strength must be required (not one OR choice) and allow only phishing-resistant methods.
+function Test-EIDCPhishingResistantGrant {
+    param($p)
+    $g = $p.grantControls
+    $allowed = @($g.authenticationStrength.allowedCombinations)
+    if ($g.operator -eq "OR" -and $g.builtInControls) { return $false }
+    (Test-EIDCStrong $p) -or ($allowed.Count -gt 0 -and -not @($allowed | Where-Object { $_ -notin "windowsHelloForBusiness", "fido2", "x509CertificateMultiFactor" }).Count)
+}
+
+function Test-EIDCMfaGrant {
+    param($p)
+    -not ($p.grantControls.operator -eq "OR" -and @($p.grantControls.builtInControls | Where-Object { $_ -ne "mfa" }).Count) -and (Test-EIDCMfa $p)
+}
+
+# Users a policy excludes by ID or group membership.
+function Get-EIDCExcludedUserId {
+    param($p)
+    @($p.conditions.users.excludeUsers | Where-Object { $_ -and $_ -ne "GuestsOrExternalUsers" })
+    $p.conditions.users.excludeGroups | Where-Object { $_ } | ForEach-Object { Get-EIDCGroupUserId $_ }
+}
+
+function Test-EIDCExcludesGuest {
+    param($p)
+    $p.conditions.users.excludeUsers -contains "GuestsOrExternalUsers" -or $p.conditions.users.excludeGuestsOrExternalUsers
+}

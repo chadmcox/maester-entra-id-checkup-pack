@@ -2,7 +2,7 @@
 
 A [Maester pack](https://maester.dev/docs/packs) of Entra ID checks that Maester doesn't already cover. Read-only.
 
-**Status:** first build (Wed Dec 9, 2026). **96 tests, not yet run against a tenant.** The same checks ran in the [Entra ID Checkup module](https://github.com/chadmcox/Entra-ID-Check-Up) against a test tenant, but this pack's code path (Maester's Graph calls) is only covered by unit tests with mocked data.
+**Status:** first build (Wed Dec 9, 2026). **97 tests, not yet run against a tenant.** The same checks ran in the [Entra ID Checkup module](https://github.com/chadmcox/Entra-ID-Check-Up) against a test tenant, but this pack's code path (Maester's Graph calls) is only covered by unit tests with mocked data.
 
 ```powershell
 Install-MtPack chadmcox/maester-entra-id-checkup-pack/pack
@@ -17,7 +17,7 @@ Install-MtPack chadmcox/maester-entra-id-checkup-pack/pack
 | [`unit-tests/`](unit-tests/) | Pester tests for this repository. Not part of the installed pack |
 | [`xtap-activity.kql`](xtap-activity.kql) | Cross-tenant sign-in volume by partner. Run it before you restrict a default |
 
-Test IDs are `MP.EIDC.NNNN`: `1000` + the module's EID number, `2000` + XTAP, `3000` + AGT, `4000` + GAP. For example, `EID-120` is `MP.EIDC.1120`.
+Test IDs are `MP.EIDC.NNNN`: `1000` + the module's EID number, `2000` + XTAP, `3000` + AGT, `4000` + GAP. For example, `EID-120` is `MP.EIDC.1120`. `MP.EIDC.4033` is new in this pack (`GAP-33`) and has no module check yet.
 
 ## Settings
 
