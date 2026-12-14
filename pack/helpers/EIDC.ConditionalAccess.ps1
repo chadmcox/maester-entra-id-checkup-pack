@@ -36,7 +36,39 @@ function Test-EIDCAllUsers { param($p) $p.conditions.users.includeUsers -contain
 
 function Test-EIDCGrant { param($p, $c) $p.grantControls.builtInControls -contains $c }
 
-function Test-EIDCGuest { param($p) (Test-EIDCAllUsers $p) -or $p.conditions.users.includeGuestsOrExternalUsers -or ($p.conditions.users.includeUsers -contains "GuestsOrExternalUsers") }
+# Guests count as covered only for the B2B collaboration types the policy includes and doesn't exclude.
+# A type list limited to some external tenants is partial, and so is an exclusion limited to some tenants.
+function Get-EIDCGuestType {
+    param($p)
+    $u = $p.conditions.users
+    $all = "b2bCollaborationGuest", "b2bCollaborationMember"
+    $in = if ((Test-EIDCAllUsers $p) -or $u.includeUsers -contains "GuestsOrExternalUsers") { $all }
+          elseif ($u.includeGuestsOrExternalUsers.externalTenants.membershipKind -ne "enumerated") { @($u.includeGuestsOrExternalUsers.guestOrExternalUserTypes -split "\s*,\s*") }
+    $out = if ($u.excludeUsers -contains "GuestsOrExternalUsers") { $all } else { @($u.excludeGuestsOrExternalUsers.guestOrExternalUserTypes -split "\s*,\s*") }
+    @($all | Where-Object { $_ -in $in -and $_ -notin $out })
+}
+
+function Test-EIDCGuest {
+    param($p)
+    @(Get-EIDCGuestType $p).Count -eq 2 -and $p.conditions.users.excludeGuestsOrExternalUsers.externalTenants.membershipKind -ne "enumerated"
+}
+
+function Test-EIDCGuestPartial {
+    param($p)
+    $u = $p.conditions.users
+    "enumerated" -in $u.includeGuestsOrExternalUsers.externalTenants.membershipKind, $u.excludeGuestsOrExternalUsers.externalTenants.membershipKind -or @(Get-EIDCGuestType $p).Count -gt 0
+}
+
+# Pass on full guest coverage, Review when the matching policies cover only some guest types or tenants.
+function Test-EIDCGuestPolicy {
+    param([scriptblock]$Match)
+    $found = @(Get-EIDCPolicy | Where-Object $Match)
+    $full = @($found | Where-Object { Test-EIDCGuest $_ })
+    $partial = @($found | Where-Object { Test-EIDCGuestPartial $_ })
+    if ($full.Count) { New-EIDCResult "Pass" "Matched $(Format-EIDCItem $full). Review exclusions." }
+    elseif ($partial.Count) { New-EIDCResult "Review" "Covers only some guests (needs B2B collaboration guests and members from every tenant): $(Format-EIDCItem $partial)." }
+    else { New-EIDCResult "Fail" "No enabled policy covers guests.$(Get-EIDCReportOnlyNote $Match { Test-EIDCGuestPartial $_ })" }
+}
 
 function Test-EIDCMfa { param($p) (Test-EIDCGrant $p "mfa") -or $p.grantControls.authenticationStrength }
 
@@ -46,8 +78,8 @@ function Test-EIDCNoRisk { param($p) -not $p.conditions.signInRiskLevels -and -n
 
 # On a Fail, name report-only policies that would have matched, so the fix is to turn one on rather than build a new one.
 function Get-EIDCReportOnlyNote {
-    param([scriptblock]$Match)
-    $ro = @(Get-EIDCData ca | Where-Object { $_.state -eq "enabledForReportingButNotEnforced" } | Where-Object $Match)
+    param([scriptblock]$Match, [scriptblock]$And = { $true })
+    $ro = @(Get-EIDCData ca | Where-Object { $_.state -eq "enabledForReportingButNotEnforced" } | Where-Object $Match | Where-Object $And)
     if ($ro.Count) { " Exists but report-only: $(@($ro | ForEach-Object { "$($_.displayName) ($($_.id))" }) -join '; ')." }
 }
 
@@ -62,7 +94,8 @@ function Test-EIDCRoleCoverage {
     $found = @(Get-EIDCPolicy | Where-Object $Match)
     $uncovered = (Get-EIDCConstant 'criticalRoles').Keys | Where-Object {
         $role = $_
-        -not ($found | Where-Object { (Test-EIDCAllUsers $_) -or $_.conditions.users.includeRoles -contains $role })
+        # A role excluded from a policy isn't covered by it, even when the policy targets All users.
+        -not ($found | Where-Object { ((Test-EIDCAllUsers $_) -or $_.conditions.users.includeRoles -contains $role) -and $_.conditions.users.excludeRoles -notcontains $role })
     } | ForEach-Object { (Get-EIDCConstant 'criticalRoles')[$_] }
     if (@($uncovered).Count) { New-EIDCResult "Fail" "Roles not covered $(Format-EIDCItem @($uncovered)).$(Get-EIDCReportOnlyNote $Match)" } else { New-EIDCResult "Pass" "All critical roles covered. Review exclusions." }
 }

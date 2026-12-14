@@ -124,14 +124,15 @@ function New-EIDCResult {
     $Status | Select-Object @{ n = 'Status'; e = { $_ } }, @{ n = 'Evidence'; e = { $Evidence } }
 }
 
-# Application permissions granted on Microsoft Graph, by permission name.
+# Application permissions granted on one resource API (Microsoft Graph by default), by permission name.
 function Get-EIDCGraphAppRole {
     [CmdletBinding()]
-    param([string]$Permission)
-    $graphSp = Invoke-EIDCGraph -Uri "servicePrincipals(appId='$(Get-EIDCConstant 'graphAppId')')?`$select=id,appRoles"
-    $assigned = @(Get-EIDCGraphItem "servicePrincipals/$($graphSp.id)/appRoleAssignedTo?`$top=999")
-    $ids = @($graphSp.appRoles | Where-Object { $_.value -match $Permission }).id
-    $assigned | Where-Object { $_.appRoleId -in $ids }
+    param([string]$Permission, [string]$ResourceAppId = (Get-EIDCConstant 'graphAppId'))
+    $sp = Invoke-EIDCGraph -Uri "servicePrincipals(appId='$ResourceAppId')?`$select=id,appRoles"
+    # An unread resource must never look like "no app holds this permission".
+    if (-not $sp.id) { throw "Couldn't read the service principal for resource appId $ResourceAppId." }
+    $ids = @($sp.appRoles | Where-Object { $_.value -match $Permission }).id
+    Get-EIDCGraphItem "servicePrincipals/$($sp.id)/appRoleAssignedTo?`$top=999" | Where-Object { $_.appRoleId -in $ids }
 }
 
 # Values that never change. Microsoft's published IDs and this pack's own lists.
@@ -142,6 +143,7 @@ function Get-EIDCConstant {
         globalAdmin      = '62e90394-69f5-4237-9190-012177145e10'
         microsoftTenants = @('f8cdef31-a31e-4b4a-93e4-5f571e91255a', '72f988bf-86f1-41af-91ab-2d7cd011db47')
         graphAppId       = '00000003-0000-0000-c000-000000000000'
+        sharePointAppId  = '00000003-0000-0ff1-ce00-000000000000'
         personalMail     = '(gmail|outlook|hotmail|yahoo|live|icloud|aol|proton)\.'
         criticalRoles    = [ordered]@{
             '62e90394-69f5-4237-9190-012177145e10' = 'Global Administrator'
@@ -155,6 +157,9 @@ function Get-EIDCConstant {
             'f28a1f50-f6e7-4571-818b-6a12f2af6b6c' = 'SharePoint Administrator'
             'fe930be7-5e62-47db-91af-98c3a49a38b1' = 'User Administrator'
             '8ac3fc64-6eca-42ea-9e69-59f4c7b60eb2' = 'Hybrid Identity Administrator'
+            'c4e39bd9-1100-46d3-8c65-fb160da0071f' = 'Authentication Administrator'
+            '966707d0-3269-4727-9be2-8c3a10f19b9d' = 'Password Administrator'
+            '729827e3-9c14-49f7-bb1b-9608f156bbb8' = 'Helpdesk Administrator'
         }
     }
     $values[$Name]

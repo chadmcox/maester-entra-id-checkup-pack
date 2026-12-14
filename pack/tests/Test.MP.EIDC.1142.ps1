@@ -54,7 +54,8 @@ function Test-MPEIDC1142 {
 
     try {
         $Result = @(do {
-        Test-EIDCNone (Get-EIDCSpName (Get-EIDCGraphAppRole "^(Sites|Files)\.").principalId) "Review"
+        $granted = @(Get-EIDCGraphAppRole "^(Sites|Files)\.(?!Selected)") + @(Get-EIDCGraphAppRole "^Sites\.(?!Selected)" (Get-EIDCConstant 'sharePointAppId'))
+        Test-EIDCNone (Get-EIDCSpName $granted.principalId) "Review"
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

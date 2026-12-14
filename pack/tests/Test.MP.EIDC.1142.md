@@ -8,5 +8,7 @@ Replace with Sites.Selected or another selected permission.
 
 - [Microsoft Learn](https://learn.microsoft.com/graph/permissions-selected-overview)
 
+Includes SharePoint Online application permissions and leaves out Sites.Selected.
+
 <!--- Results --->
 %TestResult%

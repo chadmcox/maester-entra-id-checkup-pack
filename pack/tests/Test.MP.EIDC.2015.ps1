@@ -54,7 +54,7 @@ function Test-MPEIDC2015 {
 
     try {
         $Result = @(do {
-        Test-EIDCPolicy { (Test-EIDCGuest $_) -and (Test-EIDCAllApps $_) -and (Test-EIDCMfa $_) -and (Test-EIDCNoRisk $_) }
+        Test-EIDCGuestPolicy { (Test-EIDCAllApps $_) -and (Test-EIDCMfa $_) -and (Test-EIDCNoRisk $_) }
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

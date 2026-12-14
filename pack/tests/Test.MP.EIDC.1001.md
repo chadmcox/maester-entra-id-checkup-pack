@@ -8,5 +8,7 @@ Create a Conditional Access policy for the critical admin roles, on all resource
 
 - [Microsoft Learn](https://learn.microsoft.com/entra/identity/conditional-access/policy-admin-phish-resistant-mfa)
 
+A role listed under excluded roles does not count as covered. Critical roles include Authentication, Password and Helpdesk Administrator.
+
 <!--- Results --->
 %TestResult%

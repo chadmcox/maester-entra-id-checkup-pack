@@ -54,7 +54,7 @@ function Test-MPEIDC1134 {
 
     try {
         $Result = @(do {
-        Test-EIDCPolicy { (Test-EIDCGuest $_) -and (Test-EIDCGrant $_ "block") -and $_.conditions.applications.includeApplications -contains "MicrosoftAdminPortals" }
+        Test-EIDCGuestPolicy { (Test-EIDCGrant $_ "block") -and $_.conditions.applications.includeApplications -contains "MicrosoftAdminPortals" }
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

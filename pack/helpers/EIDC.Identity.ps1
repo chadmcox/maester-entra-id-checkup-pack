@@ -28,9 +28,19 @@ function Get-EIDCMethod { param($Id) (Get-EIDCData methods).authenticationMethod
 function Get-EIDCPimRule {
     param($RuleId, [string[]]$RoleId = @((Get-EIDCConstant 'criticalRoles').Keys))
     Get-EIDCData pim | Where-Object { $_.roleDefinitionId -in $RoleId } |
-        Select-Object @{ n = "displayName"; e = { (Get-EIDCConstant 'criticalRoles')[$_.roleDefinitionId] } }, roleDefinitionId, policyId,
+        Select-Object @{ n = "displayName"; e = { $critical = Get-EIDCConstant 'criticalRoles'; if ($critical.Contains($_.roleDefinitionId)) { $critical[$_.roleDefinitionId] } else { (Get-EIDCRoleName)[$_.roleDefinitionId] } } }, roleDefinitionId, policyId,
                       @{ n = "rule"; e = { $_.policy.rules | Where-Object { $_.id -eq $RuleId } } }
 }
+
+# Role display names by role definition ID.
+function Get-EIDCRoleName {
+    $name = @{}
+    Get-EIDCData roledefs | ForEach-Object { $name[$_.id] = $_.displayName }
+    $name
+}
+
+# User IDs in a group, nested groups included.
+function Get-EIDCGroupUserId { param($GroupId) (Get-EIDCGraphItem "groups/$GroupId/transitiveMembers/microsoft.graph.user?`$select=id").id }
 
 function Get-EIDCRegistration { param($Ids) Get-EIDCData registration | Where-Object { $_.id -in $Ids } }
 

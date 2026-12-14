@@ -43,7 +43,7 @@ function Test-MPEIDC2024 {
         ResourceType = 'Tenant',
         Severity     = 'High',
         Control      = 'nist-800-53-r5:AC-3',
-        Permission   = 'Graph:Application:MultiTenantOrganization.ReadBasic.All',
+        Permission   = ('Graph:Application:MultiTenantOrganization.ReadBasic.All', 'Graph:Application:Organization.Read.All'),
         Service      = 'Graph',
         Tag          = 'EIDC.Cross-TenantAccess',
         Lifecycle    = 'Preview'
@@ -58,11 +58,12 @@ function Test-MPEIDC2024 {
 
     try {
         $Result = @(do {
-        Test-EIDCUnapproved -Approved $ApprovedPartnerTenantId (Get-EIDCData mto | Where-Object { $_.tenantId -ne $tenant }).tenantId
+        $homeTenantId = (Get-EIDCData org | Select-Object -First 1).id
+        Test-EIDCUnapproved -Approved $ApprovedPartnerTenantId (Get-EIDCData mto | Where-Object { $_.tenantId -ne $homeTenantId }).tenantId
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
-            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: MultiTenantOrganization.ReadBasic.All."
+            Add-MtTestResultDetail -SkippedBecause NotAuthorized -Result "Couldn't read what this check needs (403). Confirm these permissions: MultiTenantOrganization.ReadBasic.All, Organization.Read.All."
         } else {
             Add-MtTestResultDetail -SkippedBecause Error -SkippedError $_
         }
