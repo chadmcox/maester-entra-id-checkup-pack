@@ -35,4 +35,9 @@ function Get-EIDCSyncUser { Get-EIDCRoleUser "d29b2b05-8046-44ba-8758-1e26182fcf
 
 function Skip-EIDCCloud { New-EIDCResult "Skipped" "Tenant does not synchronize from on-premises." }
 
+function Get-EIDCTargetUserId {
+    param($Target)
+    @($Target | Where-Object { $_.id -and $_.id -ne "all_users" } | ForEach-Object { $_.id; Get-EIDCGraphItem "groups/$($_.id)/transitiveMembers/microsoft.graph.user?`$select=id" | ForEach-Object { $_.id } })
+}
+
 function Test-EIDCHybrid { [bool](Get-EIDCData org).onPremisesSyncEnabled }

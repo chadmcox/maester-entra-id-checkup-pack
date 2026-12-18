@@ -57,10 +57,9 @@ function Test-MPEIDC1196 {
         $tap = Get-EIDCMethod "TemporaryAccessPass"
         if ($tap.state -ne "enabled") { New-EIDCResult "Pass" "Temporary Access Pass is disabled."; break }
         if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }
-        $members = { param($Target) @($Target | Where-Object { $_.id -and $_.id -ne "all_users" } | ForEach-Object { $_.id; Get-EIDCGraphItem "groups/$($_.id)/transitiveMembers/microsoft.graph.user?`$select=id" | ForEach-Object { $_.id } }) }
         $everyone = @($tap.includeTargets.id) -contains "all_users"
-        $included = @(& $members $tap.includeTargets)
-        $excluded = @(& $members $tap.excludeTargets)
+        $included = @(Get-EIDCTargetUserId $tap.includeTargets)
+        $excluded = @(Get-EIDCTargetUserId $tap.excludeTargets)
         Test-EIDCNone (Get-EIDCSyncUser | Where-Object { ($everyone -or $_.id -in $included) -and $_.id -notin $excluded })
         } while ($false)) | Select-Object -Last 1
     } catch {
