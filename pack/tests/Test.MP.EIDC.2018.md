@@ -1,4 +1,4 @@
-For third parties it removes an important consent step.
+For third parties it removes an important consent step when both tenants allow it.
 
 #### Remediation action
 

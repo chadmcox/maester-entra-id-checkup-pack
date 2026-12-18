@@ -1,4 +1,4 @@
-It opens collaboration with other Microsoft clouds.
+It lets organizations in other Microsoft clouds be added as partners. A cloud alone does not start collaboration until a partner entry exists.
 
 #### Remediation action
 

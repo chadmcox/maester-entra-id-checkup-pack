@@ -1,4 +1,4 @@
-Eligibility is access waiting to be activated. This flags critical roles with more than 10 eligible principals.
+Eligibility is access waiting to be activated. This flags critical roles with more than 10 eligible principals. The 10 is a pack threshold and not a Microsoft limit.
 
 #### Remediation action
 

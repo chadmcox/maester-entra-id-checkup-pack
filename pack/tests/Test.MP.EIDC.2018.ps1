@@ -27,7 +27,7 @@ function Test-MPEIDC2018 {
     .SYNOPSIS
     Limit automatic redemption to your own tenants.
     .DESCRIPTION
-    For third parties it removes an important consent step.
+    For third parties it removes an important consent step when both tenants allow it.
     Source check: XTAP-18 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC2018
