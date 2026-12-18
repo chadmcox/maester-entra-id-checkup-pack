@@ -27,7 +27,7 @@ function Test-MPEIDC1146 {
     .SYNOPSIS
     Check where sync accounts sign in from.
     .DESCRIPTION
-    Unknown source addresses point to a stolen credential.
+    A stolen sync account credential is most useful from an unknown address. This looks for an enabled policy that targets the Directory Synchronization Accounts role and blocks sign-in from all locations except the named locations you exclude.
     Source check: EID-146 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC1146
@@ -54,7 +54,8 @@ function Test-MPEIDC1146 {
 
     try {
         $Result = @(do {
-        if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; New-EIDCResult "Review" "Review sign-ins for: $(Format-EIDCItem @(Get-EIDCSyncUser))"
+        if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }
+        Test-EIDCPolicy { $_.conditions.users.includeRoles -contains 'd29b2b05-8046-44ba-8758-1e26182fcf32' -and (Test-EIDCGrant $_ "block") -and $_.conditions.locations.includeLocations -contains "All" -and $_.conditions.locations.excludeLocations } "No enabled policy blocks the Directory Synchronization Accounts role everywhere except named locations."
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

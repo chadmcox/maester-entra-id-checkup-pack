@@ -1,4 +1,4 @@
-It removes the consent prompt for every organization.
+It removes the consent prompt for every organization that also allows it on its own side.
 
 #### Remediation action
 

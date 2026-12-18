@@ -27,7 +27,7 @@ function Test-MPEIDC1196 {
     .SYNOPSIS
     Exclude sync accounts from Temporary Access Pass.
     .DESCRIPTION
-    A pass issued to a sync account is an easy way to take it over.
+    A pass issued to a sync account is an easy way to take it over. This fails when Temporary Access Pass is on and a sync account is in its included users and not in its excluded users or groups.
     Source check: EID-196 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC1196
@@ -54,7 +54,13 @@ function Test-MPEIDC1196 {
 
     try {
         $Result = @(do {
-        if ((Get-EIDCMethod "TemporaryAccessPass").state -ne "enabled") { New-EIDCResult "Pass" "Temporary Access Pass is disabled."; break }; if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }; New-EIDCResult "Review" "Confirm these are excluded from Temporary Access Pass: $(Format-EIDCItem @(Get-EIDCSyncUser))"
+        $tap = Get-EIDCMethod "TemporaryAccessPass"
+        if ($tap.state -ne "enabled") { New-EIDCResult "Pass" "Temporary Access Pass is disabled."; break }
+        if (-not (Test-EIDCHybrid)) { Skip-EIDCCloud; break }
+        $everyone = @($tap.includeTargets.id) -contains "all_users"
+        $included = @(Get-EIDCTargetUserId $tap.includeTargets)
+        $excluded = @(Get-EIDCTargetUserId $tap.excludeTargets)
+        Test-EIDCNone (Get-EIDCSyncUser | Where-Object { ($everyone -or $_.id -in $included) -and $_.id -notin $excluded })
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

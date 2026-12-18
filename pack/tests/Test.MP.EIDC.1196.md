@@ -1,4 +1,4 @@
-A pass issued to a sync account is an easy way to take it over.
+A pass issued to a sync account is an easy way to take it over. This fails when Temporary Access Pass is on and a sync account is in its included users and not in its excluded users or groups.
 
 #### Remediation action
 

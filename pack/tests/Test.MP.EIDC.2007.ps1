@@ -27,7 +27,7 @@ function Test-MPEIDC2007 {
     .SYNOPSIS
     Keep automatic redemption off by default.
     .DESCRIPTION
-    It removes the consent prompt for every organization.
+    It removes the consent prompt for every organization that also allows it on its own side.
     Source check: XTAP-07 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC2007

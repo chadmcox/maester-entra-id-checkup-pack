@@ -27,7 +27,7 @@ function Test-MPEIDC2026 {
     .SYNOPSIS
     Enable cross-cloud collaboration only where needed.
     .DESCRIPTION
-    It opens collaboration with other Microsoft clouds.
+    It lets organizations in other Microsoft clouds be added as partners. A cloud alone does not start collaboration until a partner entry exists.
     Source check: XTAP-26 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC2026

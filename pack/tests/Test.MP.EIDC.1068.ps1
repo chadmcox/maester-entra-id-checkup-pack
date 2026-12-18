@@ -27,7 +27,7 @@ function Test-MPEIDC1068 {
     .SYNOPSIS
     Keep role activations short.
     .DESCRIPTION
-    Long activations behave like standing access. This flags critical roles that allow more than 2 hours and other admin roles that allow more than 6 hours.
+    Long activations behave like standing access. This flags critical roles that allow more than 2 hours and other admin roles that allow more than 6 hours. PIM allows 1 to 24 hours and the two limits are pack recommendations.
     Source check: EID-068 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC1068

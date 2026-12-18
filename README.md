@@ -30,7 +30,8 @@ Test IDs are `MP.EIDC.NNNN`: `1000` + the module's EID number, `2000` + XTAP, `3
 ## Behavior to know
 
 - A test that finds items **fails** and lists them. A check that needs a human decision (the module's "Review") is **skipped** with the evidence in the skip reason.
-- 15 catalog checks aren't tests because the module has no automated logic for them. Their `Build` column says so.
+- 13 catalog checks aren't tests because Graph can't read what they need. Their `Build` column says so.
+- Retired from the first build (Fri Dec 18, 2026): EID-205 duplicated Maester `MT.1035` (groups in Conditional Access protected by restricted management units or role-assignable groups). EID-165 (CVE-2021-42306) was a manual check for a 2021 issue Microsoft fixed in the service.
 - Graph beta isn't supported by Microsoft for production use. Every call here uses it.
 - Framework mappings are a recommendation, not a compliance attestation.
 - No tenant IDs, object IDs, user names or reports belong in this repository.
