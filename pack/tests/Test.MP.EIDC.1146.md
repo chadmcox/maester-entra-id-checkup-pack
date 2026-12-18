@@ -1,4 +1,4 @@
-Unknown source addresses point to a stolen credential.
+A stolen sync account credential is most useful from an unknown address. This looks for an enabled policy that targets the Directory Synchronization Accounts role and blocks sign-in from all locations except the named locations you exclude.
 
 #### Remediation action
 

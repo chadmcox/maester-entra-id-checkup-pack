@@ -27,7 +27,7 @@ function Test-MPEIDC1184 {
     .SYNOPSIS
     License admins for ID Protection and PIM.
     .DESCRIPTION
-    Risk detection and just-in-time access need licensing for the users covered.
+    Risk detection and just-in-time access need a Microsoft Entra ID P2 license for each user covered. This lists users in the critical admin roles, directly or through groups, who have no license that includes the P2 service plan or whose P2 plan is switched off.
     Source check: EID-184 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC1184
@@ -54,7 +54,7 @@ function Test-MPEIDC1184 {
 
     try {
         $Result = @(do {
-        New-EIDCResult "Review" "$(@(Get-EIDCRoleUser).Count) privileged users. P2 present: $(Test-EIDCLicense 'AAD_PREMIUM_P2'). Confirm each is licensed."
+        $p2 = @(Get-EIDCData skus | ForEach-Object { $sku = $_; $sku.servicePlans | Where-Object { $_.servicePlanName -eq 'AAD_PREMIUM_P2' } | ForEach-Object { @{ SkuId = $sku.skuId; PlanId = $_.servicePlanId } } }); Test-EIDCNone (Get-EIDCRoleUser | Where-Object { $user = $_; -not ($user.assignedLicenses | Where-Object { $license = $_; $p2 | Where-Object { $_.SkuId -eq $license.skuId -and $_.PlanId -notin $license.disabledPlans } }) })
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {

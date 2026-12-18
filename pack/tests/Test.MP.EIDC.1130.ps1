@@ -27,7 +27,7 @@ function Test-MPEIDC1130 {
     .SYNOPSIS
     Keep the Conditional Access policy set manageable.
     .DESCRIPTION
-    Very large policy sets are hard to reason about. This flags more than 150 enabled policies.
+    Very large policy sets are hard to reason about, and Microsoft Entra allows at most 240 policies per tenant in any state. This fails above 150 enabled policies or at 200 or more in total.
     Source check: EID-130 in the Entra ID Checkup module.
     .EXAMPLE
     Test-MPEIDC1130
@@ -54,7 +54,7 @@ function Test-MPEIDC1130 {
 
     try {
         $Result = @(do {
-        Test-EIDCPass (@(Get-EIDCPolicy).Count -le 150) "$(@(Get-EIDCPolicy).Count) enabled policies."
+        $all = @(Get-EIDCData ca); $enabled = @($all | Where-Object { $_.state -eq "enabled" }); Test-EIDCPass ($enabled.Count -le 150 -and $all.Count -lt 200) "$($enabled.Count) enabled policies, $($all.Count) in total (any state). The tenant limit is 240 policies in any state."
         } while ($false)) | Select-Object -Last 1
     } catch {
         if ($_.Exception.Message -match '(?i)403|forbidden|authorization') {
